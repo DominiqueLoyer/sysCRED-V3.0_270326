@@ -1,0 +1,51 @@
+@prefix cred: <https://syscred.uqam.ca/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+cred:Report_20260330_163118_1 a cred:RapportEvaluation ;
+    cred:assignsCredibilityLevel cred:Niveau_Moyen ;
+    cred:completionTimestamp "2026-03-30T16:31:18.589155"^^xsd:dateTime ;
+    cred:credibilityScoreValue "0.52"^^xsd:float ;
+    cred:includesNLPResult cred:NLPResult_20260330_163118_1 ;
+    cred:includesSourceAnalysis cred:SourceAnalysis_20260330_163118_1 ;
+    cred:isReportOf cred:Request_20260330_163118_1 ;
+    cred:reportSummary "L'analyse suggère une crédibilité MOYENNE. Réputation source : N/A (User Input)."^^xsd:string .
+
+cred:Report_20260330_172655_1 a cred:RapportEvaluation ;
+    cred:assignsCredibilityLevel cred:Niveau_Moyen ;
+    cred:completionTimestamp "2026-03-30T17:26:55.708796"^^xsd:dateTime ;
+    cred:credibilityScoreValue "0.52"^^xsd:float ;
+    cred:includesNLPResult cred:NLPResult_20260330_172655_1 ;
+    cred:includesSourceAnalysis cred:SourceAnalysis_20260330_172655_1 ;
+    cred:isReportOf cred:Request_20260330_172655_1 ;
+    cred:reportSummary "L'analyse suggère une crédibilité MOYENNE. Réputation source : N/A (User Input)."^^xsd:string .
+
+cred:Info_20260330_163118_1 a cred:InformationMoyenneCredibilite,
+        cred:InformationSoumise ;
+    cred:informationContent "test"^^xsd:string .
+
+cred:Info_20260330_172655_1 a cred:InformationMoyenneCredibilite,
+        cred:InformationSoumise ;
+    cred:informationContent "test"^^xsd:string .
+
+cred:NLPResult_20260330_163118_1 a cred:ResultatNLP ;
+    cred:coherenceScore "0.7"^^xsd:float .
+
+cred:NLPResult_20260330_172655_1 a cred:ResultatNLP ;
+    cred:coherenceScore "0.7"^^xsd:float .
+
+cred:Request_20260330_163118_1 a cred:RequeteEvaluation ;
+    cred:concernsInformation cred:Info_20260330_163118_1 ;
+    cred:requestStatus "Completed"^^xsd:string ;
+    cred:submissionTimestamp "2026-03-30T16:31:18.589155"^^xsd:dateTime .
+
+cred:Request_20260330_172655_1 a cred:RequeteEvaluation ;
+    cred:concernsInformation cred:Info_20260330_172655_1 ;
+    cred:requestStatus "Completed"^^xsd:string ;
+    cred:submissionTimestamp "2026-03-30T17:26:55.708796"^^xsd:dateTime .
+
+cred:SourceAnalysis_20260330_163118_1 a cred:InfoSourceAnalyse ;
+    cred:sourceAnalyzedReputation "N/A (User Input)"^^xsd:string .
+
+cred:SourceAnalysis_20260330_172655_1 a cred:InfoSourceAnalyse ;
+    cred:sourceAnalyzedReputation "N/A (User Input)"^^xsd:string .
+
