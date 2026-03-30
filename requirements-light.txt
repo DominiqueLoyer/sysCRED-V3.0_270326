@@ -1,0 +1,26 @@
+# SysCRED - Requirements Light (Render.com / 512MB RAM)
+# (c) Dominique S. Loyer - PhD Thesis Prototype
+# Optimized for API-based analysis (Gemini/Google) without heavy ML models.
+
+# === Core & Networking ===
+requests>=2.28.0
+beautifulsoup4>=4.11.0
+python-whois>=0.8.0
+lxml>=4.9.0
+
+# === RDF/Ontology (Lightweight) ===
+rdflib>=6.0.0
+
+# === Web Backend ===
+flask>=2.3.0
+flask-cors>=4.0.0
+python-dotenv>=1.0.0
+
+# === Production/Database ===
+gunicorn>=20.1.0
+psycopg2-binary>=2.9.0
+flask-sqlalchemy>=3.0.0
+
+# === Utilities ===
+psutil>=5.9.0
+numpy>=1.24.0
