@@ -103,7 +103,8 @@ CORS(app)  # Enable CORS for frontend
 @app.after_request
 def add_security_headers(response):
     """Add security headers allowing UQAM iframe embedding."""
-    response.headers['X-Frame-Options'] = 'ALLOW-FROM https://syscred.uqam.ca'
+    # X-Frame-Options ALLOW-FROM is obsolete (no longer supported by modern browsers)
+    # Using Content-Security-Policy frame-ancestors instead (RFC 7034)
     response.headers['Content-Security-Policy'] = (
         "frame-ancestors 'self' https://syscred.uqam.ca https://*.uqam.ca"
     )
@@ -904,4 +905,4 @@ if __name__ == '__main__':
     print("  - GET  /api/ir/status       - Gemini IR service status")
     print()
     
-    app.run(host='0.0.0.0', port=5001, debug=False, threaded=True)
+    app.run(host='0.0.0.0', port=config.PORT, debug=False, threaded=True)
