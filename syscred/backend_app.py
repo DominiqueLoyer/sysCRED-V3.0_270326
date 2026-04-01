@@ -487,6 +487,47 @@ def verify_endpoint():
                             rep_score = 0.2
                         
                         supabase.upsert_source(domain, rep_score)
+                    
+                    # Sync new RDF triples from ontology to Supabase
+                    try:
+                        if credibility_system and credibility_system.ontology_manager:
+                            onto = credibility_system.ontology_manager
+                            if hasattr(onto, 'data_graph') and onto.data_graph:
+                                from rdflib import Literal
+                                batch = []
+                                for s, p, o in onto.data_graph:
+                                    obj_type = 'literal' if isinstance(o, Literal) else 'uri'
+                                    batch.append({
+                                        'subject': str(s)[:500],
+                                        'predicate': str(p)[:500],
+                                        'object': str(o),
+                                        'object_type': obj_type,
+                                        'graph_name': 'data'
+                                    })
+                                
+                                if batch:
+                                    # Use merge-duplicates to avoid constraint violations
+                                    import requests as req
+                                    sync_headers = {
+                                        'apikey': supabase.key,
+                                        'Authorization': f'Bearer {supabase.key}',
+                                        'Content-Type': 'application/json',
+                                        'Prefer': 'resolution=merge-duplicates'
+                                    }
+                                    # Send in batches of 100
+                                    synced = 0
+                                    for i in range(0, len(batch), 100):
+                                        chunk = batch[i:i+100]
+                                        resp = req.post(
+                                            f"{supabase.url}/rest/v1/rdf_triples",
+                                            headers=sync_headers,
+                                            json=chunk
+                                        )
+                                        if resp.status_code in [200, 201]:
+                                            synced += len(chunk)
+                                    print(f"[SysCRED-DB] RDF triples synced to Supabase: {synced}/{len(batch)}")
+                    except Exception as rdf_err:
+                        print(f"[SysCRED-DB] RDF sync failed (non-critical): {rdf_err}")
             except Exception as supabase_err:
                 print(f"[SysCRED-DB] Supabase sync failed: {supabase_err}")
                 
