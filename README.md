@@ -1,63 +1,21 @@
----
-language:
-  - en
-license: other
-tags:
-  - information-retrieval
-  - trec
-  - text-retrieval
-  - ranking
-  - syscred
-pipeline_tag: text2text-generation
----
 
-# TREC_AP_88-90 Model
+[![sysCRED](https://img.shields.io/badge/sysCRED-syscred.uqam.ca-7B2D8B)](https://syscred.uqam.ca)
+![Version](https://img.shields.io/badge/version-v2.4.1-blue?logo=github)
+[![PyPI version](https://badge.fury.io/py/syscred.svg)](https://badge.fury.io/py/syscred)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17943226.svg)](https://doi.org/10.5281/zenodo.17943226)
+![Python](https://img.shields.io/badge/Python-72.4%25-3776AB?logo=python&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/DominiqueLoyer/systemFactChecking/blob/main/02_Code/v2_syscred/syscred_colab.ipynb)
+[![OWL](https://img.shields.io/badge/OWL-2.0-orange.svg)](https://www.w3.org/OWL/)
+[![RDF](https://img.shields.io/badge/RDF-Turtle-blue.svg)](https://www.w3.org/TR/turtle/)
+![Ontologie](https://img.shields.io/badge/Ontologie-OWL%2FSPARQL-006699?logo=semantic-web&logoColor=white)
+![Neuro--Symbolic](https://img.shields.io/badge/AI-Neuro--Symbolic-8A2BE2?logo=openai&logoColor=white)
+![HTML](https://img.shields.io/badge/HTML-13.1%25-E34F26?logo=html5&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-11.5%25-F37626?logo=jupyter&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-backend-339933?logo=nodedotjs&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-API-000000?logo=flask&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-0.2%25-2496ED?logo=docker&logoColor=white)
+[![Render](https://img.shields.io/badge/Deployed%20on-Render-46E3B7?logo=render)](https://isc-video-platform.onrender.com)
+[![Supabase](https://img.shields.io/badge/Database-Supabase-3ECF8E?logo=supabase)](https://supabase.com)
+![License](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)
 
-## Model Summary
-
-This repository contains resources related to experiments on the **TREC AP 88–90** newswire collection.  
-It is intended for research in information retrieval and evaluation of models trained or tested on the AP 1988–1990 subset of TREC.
-
-A snapshot of this work is archived on Zenodo with the DOI: **10.5281/zenodo.17917839**.  
-Please refer to the Zenodo record for a citable, versioned release of the code and experimental setup.
-
-## Intended Use
-
-- Evaluation of retrieval models on the AP 88–90 collection.  
-- Reproducibility of experiments for IR research.  
-- Analysis of ranking performance and credibility-related experiments (SysCRED context).
-
-This repository is **not** a redistribution of the original Associated Press documents.  
-Users must obtain the AP 88–90 collection from the official TREC/NIST source and comply with their license.
-
-## Training Data
-
-The experiments are based on the **TREC AP 88–90** newswire data.  
-All copyrights for the underlying texts remain with the original rights holders (Associated Press / TREC).
-
-## Files
-
-This repository may contain:
-
-- Configuration files, scripts, and notebooks used for the experiments.  
-- Trained models or precomputed indexes derived from the AP 88–90 corpus (without redistributing the raw documents).
-
-## Citation
-
-If you use this repository or the associated Zenodo archive in academic work, please cite:
-
-```bibtex
-@dataset{loyer_trec_ap_88_90_zenodo,
-  author       = {Dominique Loyer},
-  title        = {TREC\_AP\_88-90 Resources},
-  year         = {2025},
-  publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.17917839},
-  url          = {https://doi.org/10.5281/zenodo.17917839}
-}
-```
-
-## Limitations
-
-- The original AP documents are not included here.  
-- Usage is restricted to research and evaluation purposes.
