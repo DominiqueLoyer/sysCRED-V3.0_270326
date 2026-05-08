@@ -1,0 +1,434 @@
+[
+  {
+    "idRapport": "report_1778272605",
+    "informationEntree": "According to a peer-reviewed study published in Nature, climate change is primarily caused by human activities. The research, led by Dr. Smith at MIT, analyzed 40 years of verified data from NASA and NOAA. The Intergovernmental Panel on Climate Change confirmed these findings in their 2023 report.",
+    "dateGeneration": "2026-05-08T16:36:45.938576",
+    "scoreCredibilite": 0.54,
+    "niveauCredibilite": "Moyenne",
+    "resumeAnalyse": "L'analyse suggère une crédibilité MOYENNE. Réputation source : N/A (User Input).",
+    "detailsScore": {
+      "base": 0.5,
+      "weights": {
+        "source_reputation": 0.22,
+        "domain_age": 0.08,
+        "sentiment_neutrality": 0.13,
+        "entity_presence": 0.13,
+        "coherence": 0.12,
+        "fact_check": 0.17,
+        "graph_context": 0.15
+      },
+      "factors": [
+        {
+          "factor": "Graph Context (History)",
+          "value": "Score: 0.51, Confidence: 50%",
+          "weight": "15%",
+          "impact": "0",
+          "history_count": 0,
+          "similar_count": 3
+        }
+      ]
+    },
+    "sourcesUtilisees": [
+      {
+        "type": "WHOIS Lookup",
+        "status": "Failed/N/A"
+      },
+      {
+        "type": "Fact Check API",
+        "results_count": 0
+      }
+    ],
+    "reglesAppliquees": {
+      "linguistic_markers": {
+        "sensationalism": 0,
+        "certainty": 2,
+        "doubt": 0
+      },
+      "source_analysis": {
+        "reputation": "N/A (User Input)",
+        "domain_age_days": null
+      },
+      "timeliness_flags": [],
+      "fact_checking": [],
+      "graph_context_data": {
+        "history_score": 0.5,
+        "pattern_score": 0.5133333333333333,
+        "combined_score": 0.5133333333333333,
+        "confidence": 0.5,
+        "has_history": false,
+        "history_count": 0,
+        "similar_count": 3
+      }
+    },
+    "analyseNLP": {
+      "sentiment": null,
+      "bias_analysis": {
+        "score": 0.0,
+        "label": "Neutral",
+        "method": "Heuristic"
+      },
+      "named_entities_count": 0,
+      "coherence_score": 0.8,
+      "sentiment_explanation_preview": []
+    },
+    "graphRAG": {
+      "context_text": "Found 3 similar claims in history:\n- \"The United Nations General Assembly met in New York on January 15, 2024 to discuss climate policy. R...\" (Niveau_Moyen, Score: 0.49)\n- \"According to a peer-reviewed study published in Nature, climate change is primarily caused by human ...\" (Niveau_Moyen, Score: 0.53)\n- \"According to a peer-reviewed study published in Nature, climate change is primarily caused by human ...\" (Niveau_Moyen, Score: 0.52)",
+      "context_score": 0.5133333333333333,
+      "confidence": 0.5,
+      "has_history": false,
+      "history_count": 0,
+      "similar_claims_count": 3
+    },
+    "evidences": [],
+    "metadonnees": {},
+    "ner_entities": {
+      "PER": [
+        {
+          "text": "Dr. Smith",
+          "start": 133,
+          "end": 142,
+          "label": "PER",
+          "label_display": "Personne",
+          "emoji": "👤",
+          "confidence": 0.7
+        }
+      ],
+      "ORG": [
+        {
+          "text": "Nature",
+          "start": 48,
+          "end": 54,
+          "label": "ORG",
+          "label_display": "Organisation",
+          "emoji": "🏢",
+          "confidence": 0.7
+        },
+        {
+          "text": "MIT",
+          "start": 146,
+          "end": 149,
+          "label": "ORG",
+          "label_display": "Organisation",
+          "emoji": "🏢",
+          "confidence": 0.7
+        },
+        {
+          "text": "NASA",
+          "start": 191,
+          "end": 195,
+          "label": "ORG",
+          "label_display": "Organisation",
+          "emoji": "🏢",
+          "confidence": 0.7
+        },
+        {
+          "text": "NOAA",
+          "start": 200,
+          "end": 204,
+          "label": "ORG",
+          "label_display": "Organisation",
+          "emoji": "🏢",
+          "confidence": 0.7
+        },
+        {
+          "text": "Intergovernmental Panel on Climate Change",
+          "start": 210,
+          "end": 251,
+          "label": "ORG",
+          "label_display": "Organisation",
+          "emoji": "🏢",
+          "confidence": 0.7
+        }
+      ]
+    },
+    "eeat_scores": {
+      "experience": 0.65,
+      "expertise": 0.58,
+      "authority": 0.55,
+      "trust": 0.6,
+      "overall": 0.585,
+      "experience_pct": "65%",
+      "expertise_pct": "58%",
+      "authority_pct": "54%",
+      "trust_pct": "60%",
+      "overall_pct": "58%"
+    },
+    "similar_claims_uris": [
+      "https://syscred.uqam.ca/ontology#Report_20260508_162829_3",
+      "https://syscred.uqam.ca/ontology#Report_20260508_162828_1",
+      "https://syscred.uqam.ca/ontology#Report_20260508_161244_2"
+    ],
+    "ontology_uri": "https://syscred.uqam.ca/ontology#Report_20260508_163645_1",
+    "_test_name": "🟢 Source Crédible (Nature/NASA)",
+    "_expected": "high",
+    "_elapsed_ms": 842
+  },
+  {
+    "idRapport": "report_1778272606",
+    "informationEntree": "Shocking conspiracy revealed! The deep state doesn't want you to know about this miracle cure that big pharma has been hiding. Wake up sheeple! The mainstream media lies about everything. This is the censored truth they want to suppress.",
+    "dateGeneration": "2026-05-08T16:36:46.502388",
+    "scoreCredibilite": 0.33,
+    "niveauCredibilite": "Faible-Moyenne",
+    "resumeAnalyse": "L'analyse suggère une crédibilité FAIBLE à MOYENNE. Réputation source : N/A (User Input). 1 vérification(s) de faits trouvée(s).",
+    "detailsScore": {
+      "base": 0.5,
+      "weights": {
+        "source_reputation": 0.22,
+        "domain_age": 0.08,
+        "sentiment_neutrality": 0.13,
+        "entity_presence": 0.13,
+        "coherence": 0.12,
+        "fact_check": 0.17,
+        "graph_context": 0.15
+      },
+      "factors": [
+        {
+          "factor": "Fact Checks",
+          "value": "1 found",
+          "weight": "17%",
+          "impact": "Variable"
+        },
+        {
+          "factor": "Graph Context (History)",
+          "value": "Score: 0.38, Confidence: 50%",
+          "weight": "15%",
+          "impact": "-",
+          "history_count": 0,
+          "similar_count": 3
+        }
+      ]
+    },
+    "sourcesUtilisees": [
+      {
+        "type": "WHOIS Lookup",
+        "status": "Failed/N/A"
+      },
+      {
+        "type": "Fact Check API",
+        "results_count": 1
+      }
+    ],
+    "reglesAppliquees": {
+      "linguistic_markers": {
+        "sensationalism": 4,
+        "certainty": 0,
+        "doubt": 0
+      },
+      "source_analysis": {
+        "reputation": "N/A (User Input)",
+        "domain_age_days": null
+      },
+      "timeliness_flags": [],
+      "fact_checking": [
+        {
+          "claim": "Text contains potential misinformation marker: 'conspiracy'",
+          "rating": "Needs Verification",
+          "publisher": "SysCRED Heuristic",
+          "url": ""
+        }
+      ],
+      "graph_context_data": {
+        "history_score": 0.5,
+        "pattern_score": 0.38000000000000006,
+        "combined_score": 0.38000000000000006,
+        "confidence": 0.5,
+        "has_history": false,
+        "history_count": 0,
+        "similar_count": 3
+      }
+    },
+    "analyseNLP": {
+      "sentiment": null,
+      "bias_analysis": {
+        "score": 0.0,
+        "label": "Neutral",
+        "method": "Heuristic"
+      },
+      "named_entities_count": 0,
+      "coherence_score": 0.8,
+      "sentiment_explanation_preview": []
+    },
+    "graphRAG": {
+      "context_text": "Found 3 similar claims in history:\n- \"The United Nations General Assembly met in New York on January 15, 2024 to discuss climate policy. R...\" (Niveau_Moyen, Score: 0.49)\n- \"Shocking conspiracy revealed! The deep state doesn't want you to know about this miracle cure that b...\" (Niveau_Bas, Score: 0.33)\n- \"Shocking conspiracy revealed! They dont want you to know this secret government plan!...\" (Niveau_Bas, Score: 0.32)",
+      "context_score": 0.38000000000000006,
+      "confidence": 0.5,
+      "has_history": false,
+      "history_count": 0,
+      "similar_claims_count": 3
+    },
+    "evidences": [],
+    "metadonnees": {},
+    "ner_entities": {},
+    "eeat_scores": {
+      "experience": 0.65,
+      "expertise": 0.5,
+      "authority": 0.55,
+      "trust": 0.6,
+      "overall": 0.565,
+      "experience_pct": "65%",
+      "expertise_pct": "50%",
+      "authority_pct": "54%",
+      "trust_pct": "60%",
+      "overall_pct": "56%"
+    },
+    "similar_claims_uris": [
+      "https://syscred.uqam.ca/ontology#Report_20260508_162829_3",
+      "https://syscred.uqam.ca/ontology#Report_20260508_162828_2",
+      "https://syscred.uqam.ca/ontology#Report_20260508_161243_1"
+    ],
+    "ontology_uri": "https://syscred.uqam.ca/ontology#Report_20260508_163646_2",
+    "_test_name": "🔴 Texte Conspirationniste",
+    "_expected": "low",
+    "_elapsed_ms": 533
+  },
+  {
+    "idRapport": "report_1778272607",
+    "informationEntree": "The United Nations General Assembly met in New York on January 15, 2024 to discuss climate policy. Representatives from 193 member states attended the session. Secretary-General António Guterres delivered the opening remarks.",
+    "dateGeneration": "2026-05-08T16:36:47.038979",
+    "scoreCredibilite": 0.49,
+    "niveauCredibilite": "Moyenne",
+    "resumeAnalyse": "L'analyse suggère une crédibilité MOYENNE. Réputation source : N/A (User Input).",
+    "detailsScore": {
+      "base": 0.5,
+      "weights": {
+        "source_reputation": 0.22,
+        "domain_age": 0.08,
+        "sentiment_neutrality": 0.13,
+        "entity_presence": 0.13,
+        "coherence": 0.12,
+        "fact_check": 0.17,
+        "graph_context": 0.15
+      },
+      "factors": [
+        {
+          "factor": "Graph Context (History)",
+          "value": "Score: 0.51, Confidence: 50%",
+          "weight": "15%",
+          "impact": "0",
+          "history_count": 0,
+          "similar_count": 3
+        }
+      ]
+    },
+    "sourcesUtilisees": [
+      {
+        "type": "WHOIS Lookup",
+        "status": "Failed/N/A"
+      },
+      {
+        "type": "Fact Check API",
+        "results_count": 0
+      }
+    ],
+    "reglesAppliquees": {
+      "linguistic_markers": {
+        "sensationalism": 1,
+        "certainty": 0,
+        "doubt": 0
+      },
+      "source_analysis": {
+        "reputation": "N/A (User Input)",
+        "domain_age_days": null
+      },
+      "timeliness_flags": [],
+      "fact_checking": [],
+      "graph_context_data": {
+        "history_score": 0.5,
+        "pattern_score": 0.5133333333333333,
+        "combined_score": 0.5133333333333333,
+        "confidence": 0.5,
+        "has_history": false,
+        "history_count": 0,
+        "similar_count": 3
+      }
+    },
+    "analyseNLP": {
+      "sentiment": null,
+      "bias_analysis": {
+        "score": 0.0,
+        "label": "Neutral",
+        "method": "Heuristic"
+      },
+      "named_entities_count": 0,
+      "coherence_score": 0.8,
+      "sentiment_explanation_preview": []
+    },
+    "graphRAG": {
+      "context_text": "Found 3 similar claims in history:\n- \"The United Nations General Assembly met in New York on January 15, 2024 to discuss climate policy. R...\" (Niveau_Moyen, Score: 0.49)\n- \"The United States of America, right now, has the strongest, most durable economy in the world....\" (Niveau_Moyen, Score: 0.53)\n- \"Says state Senate President Stephen Sweeney gave us the nations highest income tax rates, driving ou...\" (Niveau_Moyen, Score: 0.52)",
+      "context_score": 0.5133333333333333,
+      "confidence": 0.5,
+      "has_history": false,
+      "history_count": 0,
+      "similar_claims_count": 3
+    },
+    "evidences": [],
+    "metadonnees": {},
+    "ner_entities": {
+      "PER": [
+        {
+          "text": "António Guterres",
+          "start": 178,
+          "end": 194,
+          "label": "PER",
+          "label_display": "Personne",
+          "emoji": "👤",
+          "confidence": 0.7
+        }
+      ],
+      "ORG": [
+        {
+          "text": "United Nations",
+          "start": 4,
+          "end": 18,
+          "label": "ORG",
+          "label_display": "Organisation",
+          "emoji": "🏢",
+          "confidence": 0.7
+        }
+      ],
+      "LOC": [
+        {
+          "text": "New York",
+          "start": 43,
+          "end": 51,
+          "label": "LOC",
+          "label_display": "Lieu",
+          "emoji": "📍",
+          "confidence": 0.7
+        }
+      ],
+      "DATE": [
+        {
+          "text": "January 15, 2024",
+          "start": 55,
+          "end": 71,
+          "label": "DATE",
+          "label_display": "Date",
+          "emoji": "📅",
+          "confidence": 0.7
+        }
+      ]
+    },
+    "eeat_scores": {
+      "experience": 0.65,
+      "expertise": 0.5,
+      "authority": 0.55,
+      "trust": 0.6,
+      "overall": 0.565,
+      "experience_pct": "65%",
+      "expertise_pct": "50%",
+      "authority_pct": "54%",
+      "trust_pct": "60%",
+      "overall_pct": "56%"
+    },
+    "similar_claims_uris": [
+      "https://syscred.uqam.ca/ontology#Report_20260508_162829_3",
+      "https://syscred.uqam.ca/ontology#Report_20260204_100557_15",
+      "https://syscred.uqam.ca/ontology#Report_20260203_110635_84"
+    ],
+    "ontology_uri": "https://syscred.uqam.ca/ontology#Report_20260508_163647_3",
+    "_test_name": "🟡 Texte Neutre (Factuel)",
+    "_expected": "medium",
+    "_elapsed_ms": 547
+  }
+]

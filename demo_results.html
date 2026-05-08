@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SysCRED Pipeline Demonstration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 50%, #0d0d1f 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            padding: 2rem;
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+        header { text-align: center; margin-bottom: 3rem; }
+        h1 {
+            font-size: 2.5rem; font-weight: 700;
+            background: linear-gradient(135deg, #00d4ff, #7c3aed, #f472b6);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; margin-bottom: 0.5rem;
+        }
+        .subtitle { color: #8b8ba7; font-size: 1.1rem; }
+        .init-info {
+            text-align: center; margin-bottom: 2rem;
+            color: #6b7280; font-size: 0.9rem;
+        }
+        .init-info strong { color: #22c55e; }
+        
+        .test-card {
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px; padding: 2rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+        .test-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 1rem;
+        }
+        .test-header h2 { font-size: 1.4rem; font-weight: 600; }
+        .score-badge {
+            font-size: 2.5rem; font-weight: 800;
+            border: 3px solid; border-radius: 16px;
+            padding: 0.25rem 1rem; min-width: 100px; text-align: center;
+        }
+        .test-meta {
+            display: flex; gap: 2rem; color: #8b8ba7;
+            font-size: 0.9rem; margin-bottom: 1rem;
+        }
+        .input-text {
+            color: #9ca3af; font-style: italic; font-size: 0.9rem;
+            margin-bottom: 0.75rem; line-height: 1.5;
+            padding: 0.75rem; background: rgba(0,0,0,0.2); border-radius: 8px;
+        }
+        .summary {
+            color: #d1d5db; font-size: 1rem; line-height: 1.6;
+            margin-bottom: 1.5rem; padding: 0.75rem;
+            background: rgba(124,58,237,0.1); border-radius: 8px;
+            border-left: 3px solid #7c3aed;
+        }
+        
+        .section-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 1rem; margin-bottom: 1rem;
+        }
+        @media (max-width: 768px) {
+            .section-grid { grid-template-columns: 1fr; }
+        }
+        .section {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px; padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        .section h3 {
+            font-size: 1rem; font-weight: 600;
+            margin-bottom: 0.75rem; color: #a78bfa;
+        }
+        .context-text {
+            color: #9ca3af; font-size: 0.85rem; line-height: 1.5;
+            margin-bottom: 0.5rem;
+        }
+        .metrics-row {
+            display: flex; gap: 1rem; flex-wrap: wrap;
+            font-size: 0.8rem; color: #6b7280;
+        }
+        
+        .eeat-grid { display: grid; gap: 0.5rem; }
+        .eeat-item {
+            display: flex; align-items: center; gap: 0.75rem;
+            font-size: 0.85rem;
+        }
+        .eeat-bar {
+            height: 8px; background: linear-gradient(90deg, #10b981, #34d399);
+            border-radius: 4px; transition: width 1s;
+        }
+        .eeat-bar.expertise { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+        .eeat-bar.authority { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+        .eeat-bar.trust { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+        .eeat-item span { min-width: 140px; }
+        .eeat-overall {
+            margin-top: 0.5rem; text-align: center;
+            color: #10b981; font-weight: 600;
+        }
+        
+        .ner-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .ner-tag {
+            display: inline-flex; align-items: center; gap: 0.3rem;
+            padding: 0.3rem 0.75rem; border-radius: 20px;
+            font-size: 0.8rem; background: rgba(124,58,237,0.15);
+            border: 1px solid rgba(124,58,237,0.3);
+        }
+        .ner-tag small { color: #8b8ba7; }
+        
+        .nlp-data { display: grid; gap: 0.4rem; font-size: 0.9rem; }
+        .nlp-data strong { color: #a78bfa; }
+        
+        .factors { display: grid; gap: 0.4rem; }
+        .factor {
+            font-size: 0.85rem; padding: 0.4rem 0.75rem;
+            background: rgba(0,0,0,0.2); border-radius: 6px;
+        }
+        
+        .sources {
+            color: #6b7280; font-size: 0.8rem;
+            margin-top: 0.5rem; padding-top: 0.5rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .pipeline-diagram {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px; padding: 2rem;
+            margin-bottom: 2rem; text-align: center;
+        }
+        .pipeline-steps {
+            display: flex; align-items: center; justify-content: center;
+            gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem;
+        }
+        .pipeline-step {
+            padding: 0.5rem 1rem; border-radius: 10px;
+            font-size: 0.8rem; font-weight: 600;
+            background: rgba(124,58,237,0.2); border: 1px solid rgba(124,58,237,0.4);
+            color: #c4b5fd;
+        }
+        .pipeline-step.active { background: rgba(34,197,94,0.2); border-color: rgba(34,197,94,0.4); color: #86efac; }
+        .pipeline-arrow { color: #4b5563; font-size: 1.2rem; }
+        
+        footer {
+            text-align: center; margin-top: 3rem;
+            color: #6b6b8a; font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔬 SysCRED Pipeline Demo</h1>
+            <p class="subtitle">Système Neuro-Symbolique de Vérification de Crédibilité</p>
+        </header>
+        
+        <div class="init-info">
+            System initialized in <strong>1.3s</strong> |
+            Ontology: <strong>4909 triples</strong> (613 base + 4296 data) |
+            Generated: <strong>2026-05-08 16:36</strong>
+        </div>
+        
+        <div class="pipeline-diagram">
+            <h3 style="color: #a78bfa; margin-bottom: 0.5rem;">Pipeline de Vérification</h3>
+            <div class="pipeline-steps">
+                <span class="pipeline-step active">1. Input</span>
+                <span class="pipeline-arrow">→</span>
+                <span class="pipeline-step active">2. Preprocess</span>
+                <span class="pipeline-arrow">→</span>
+                <span class="pipeline-step active">3. External APIs</span>
+                <span class="pipeline-arrow">→</span>
+                <span class="pipeline-step active">4. Rule-Based</span>
+                <span class="pipeline-arrow">→</span>
+                <span class="pipeline-step active">5. GraphRAG</span>
+                <span class="pipeline-arrow">→</span>
+                <span class="pipeline-step active">6. NLP</span>
+                <span class="pipeline-arrow">→</span>
+                <span class="pipeline-step active">7. NER</span>
+                <span class="pipeline-arrow">→</span>
+                <span class="pipeline-step active">8. E-E-A-T</span>
+                <span class="pipeline-arrow">→</span>
+                <span class="pipeline-step active">9. Score</span>
+                <span class="pipeline-arrow">→</span>
+                <span class="pipeline-step active">10. Ontology</span>
+            </div>
+        </div>
+        
+        
+        <div class="test-card" style="border-color: rgba(234,179,8,0.3); background: rgba(234,179,8,0.1);">
+            <div class="test-header">
+                <h2>🟢 Source Crédible (Nature/NASA)</h2>
+                <div class="score-badge" style="color: #eab308; border-color: #eab308;">
+                    0.54
+                </div>
+            </div>
+            <div class="test-meta">
+                <span>Niveau: <strong>Moyenne</strong></span>
+                <span>Temps: <strong>842ms</strong></span>
+            </div>
+            
+            <div class="input-text">"According to a peer-reviewed study published in Nature, climate change is primarily caused by human activities. The research, led by Dr. Smith at MIT, analyzed 40 years of verified data from NASA and ..."</div>
+            <div class="summary">L'analyse suggère une crédibilité MOYENNE. Réputation source : N/A (User Input).</div>
+            
+            <div class="section-grid">
+                <!-- GraphRAG -->
+                <div class="section">
+                    <h3>🧠 GraphRAG Context</h3>
+                    <div class="context-text">Found 3 similar claims in history:
+- "The United Nations General Assembly met in New York on January 15, 2024 to discuss climate policy. R..." (Niveau_Moyen, Score: 0.49)
+- "According to a peer-reviewed study published in Nature, climate change is primarily caused by human ..." (Niveau_Moyen, Score: 0.53)
+- "According to a peer-reviewed study published in Nature, climate change is primarily caused by human ..." (Niveau_Moyen, Score: 0.52)</div>
+                    <div class="metrics-row">
+                        <span>📜 History: 0</span>
+                        <span>🔗 Similar: 3</span>
+                        <span>📊 Confidence: 50%</span>
+                    </div>
+                </div>
+                
+                <!-- E-E-A-T -->
+                <div class="section">
+                    <h3>📊 E-E-A-T Scores</h3>
+                    <div class="eeat-grid">
+                        <div class="eeat-item">
+                            <div class="eeat-bar" style="width: 65%"></div>
+                            <span>Experience: 65%</span>
+                        </div>
+                        <div class="eeat-item">
+                            <div class="eeat-bar expertise" style="width: 58%"></div>
+                            <span>Expertise: 58%</span>
+                        </div>
+                        <div class="eeat-item">
+                            <div class="eeat-bar authority" style="width: 55%"></div>
+                            <span>Authority: 55%</span>
+                        </div>
+                        <div class="eeat-item">
+                            <div class="eeat-bar trust" style="width: 60%"></div>
+                            <span>Trust: 60%</span>
+                        </div>
+                    </div>
+                    <div class="eeat-overall">Overall: <strong>58%</strong></div>
+                </div>
+            </div>
+            
+            <div class="section-grid">
+                <!-- NER -->
+                <div class="section">
+                    <h3>🏷️ Named Entities (NER)</h3>
+                    <div class="ner-tags"><span class="ner-tag">👤 Dr. Smith <small>(Personne)</small></span> <span class="ner-tag">🏢 Nature <small>(Organisation)</small></span> <span class="ner-tag">🏢 MIT <small>(Organisation)</small></span> <span class="ner-tag">🏢 NASA <small>(Organisation)</small></span> <span class="ner-tag">🏢 NOAA <small>(Organisation)</small></span> <span class="ner-tag">🏢 Intergovernmental Panel on Climate Change <small>(Organisation)</small></span> </div>
+                </div>
+                
+                <!-- NLP Analysis -->
+                <div class="section">
+                    <h3>🧪 NLP Analysis</h3>
+                    <div class="nlp-data">
+                        <div>Sentiment: <strong>N/A</strong> (0.00)</div>
+                        <div>Bias: <strong>Neutral</strong> (0.00)</div>
+                        <div>Coherence: <strong>0.80</strong></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Score Factors -->
+            <div class="section">
+                <h3>⚖️ Score Factors (Pondération)</h3>
+                <div class="factors"><div class="factor">⚖️ <strong>Graph Context (History)</strong>: Score: 0.51, Confidence: 50% (15%)</div></div>
+            </div>
+            
+            <div class="sources">Sources: WHOIS Lookup, Fact Check API</div>
+        </div>
+        
+        <div class="test-card" style="border-color: rgba(239,68,68,0.3); background: rgba(239,68,68,0.1);">
+            <div class="test-header">
+                <h2>🔴 Texte Conspirationniste</h2>
+                <div class="score-badge" style="color: #ef4444; border-color: #ef4444;">
+                    0.33
+                </div>
+            </div>
+            <div class="test-meta">
+                <span>Niveau: <strong>Faible-Moyenne</strong></span>
+                <span>Temps: <strong>533ms</strong></span>
+            </div>
+            
+            <div class="input-text">"Shocking conspiracy revealed! The deep state doesn't want you to know about this miracle cure that big pharma has been hiding. Wake up sheeple! The mainstream media lies about everything. This is the ..."</div>
+            <div class="summary">L'analyse suggère une crédibilité FAIBLE à MOYENNE. Réputation source : N/A (User Input). 1 vérification(s) de faits trouvée(s).</div>
+            
+            <div class="section-grid">
+                <!-- GraphRAG -->
+                <div class="section">
+                    <h3>🧠 GraphRAG Context</h3>
+                    <div class="context-text">Found 3 similar claims in history:
+- "The United Nations General Assembly met in New York on January 15, 2024 to discuss climate policy. R..." (Niveau_Moyen, Score: 0.49)
+- "Shocking conspiracy revealed! The deep state doesn't want you to know about this miracle cure that b..." (Niveau_Bas, Score: 0.33)
+- "Shocking conspiracy revealed! They dont want you to know this secret government plan!..." (Niveau_Bas, Score: 0.32)</div>
+                    <div class="metrics-row">
+                        <span>📜 History: 0</span>
+                        <span>🔗 Similar: 3</span>
+                        <span>📊 Confidence: 50%</span>
+                    </div>
+                </div>
+                
+                <!-- E-E-A-T -->
+                <div class="section">
+                    <h3>📊 E-E-A-T Scores</h3>
+                    <div class="eeat-grid">
+                        <div class="eeat-item">
+                            <div class="eeat-bar" style="width: 65%"></div>
+                            <span>Experience: 65%</span>
+                        </div>
+                        <div class="eeat-item">
+                            <div class="eeat-bar expertise" style="width: 50%"></div>
+                            <span>Expertise: 50%</span>
+                        </div>
+                        <div class="eeat-item">
+                            <div class="eeat-bar authority" style="width: 55%"></div>
+                            <span>Authority: 55%</span>
+                        </div>
+                        <div class="eeat-item">
+                            <div class="eeat-bar trust" style="width: 60%"></div>
+                            <span>Trust: 60%</span>
+                        </div>
+                    </div>
+                    <div class="eeat-overall">Overall: <strong>56%</strong></div>
+                </div>
+            </div>
+            
+            <div class="section-grid">
+                <!-- NER -->
+                <div class="section">
+                    <h3>🏷️ Named Entities (NER)</h3>
+                    <div class="ner-tags"><span style="color:#6b7280;">Aucune entité détectée (modèle spaCy non chargé)</span></div>
+                </div>
+                
+                <!-- NLP Analysis -->
+                <div class="section">
+                    <h3>🧪 NLP Analysis</h3>
+                    <div class="nlp-data">
+                        <div>Sentiment: <strong>N/A</strong> (0.00)</div>
+                        <div>Bias: <strong>Neutral</strong> (0.00)</div>
+                        <div>Coherence: <strong>0.80</strong></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Score Factors -->
+            <div class="section">
+                <h3>⚖️ Score Factors (Pondération)</h3>
+                <div class="factors"><div class="factor">⚖️ <strong>Fact Checks</strong>: 1 found (17%)</div><div class="factor">➖ <strong>Graph Context (History)</strong>: Score: 0.38, Confidence: 50% (15%)</div></div>
+            </div>
+            
+            <div class="sources">Sources: WHOIS Lookup, Fact Check API</div>
+        </div>
+        
+        <div class="test-card" style="border-color: rgba(234,179,8,0.3); background: rgba(234,179,8,0.1);">
+            <div class="test-header">
+                <h2>🟡 Texte Neutre (Factuel)</h2>
+                <div class="score-badge" style="color: #eab308; border-color: #eab308;">
+                    0.49
+                </div>
+            </div>
+            <div class="test-meta">
+                <span>Niveau: <strong>Moyenne</strong></span>
+                <span>Temps: <strong>547ms</strong></span>
+            </div>
+            
+            <div class="input-text">"The United Nations General Assembly met in New York on January 15, 2024 to discuss climate policy. Representatives from 193 member states attended the session. Secretary-General António Guterres deliv..."</div>
+            <div class="summary">L'analyse suggère une crédibilité MOYENNE. Réputation source : N/A (User Input).</div>
+            
+            <div class="section-grid">
+                <!-- GraphRAG -->
+                <div class="section">
+                    <h3>🧠 GraphRAG Context</h3>
+                    <div class="context-text">Found 3 similar claims in history:
+- "The United Nations General Assembly met in New York on January 15, 2024 to discuss climate policy. R..." (Niveau_Moyen, Score: 0.49)
+- "The United States of America, right now, has the strongest, most durable economy in the world...." (Niveau_Moyen, Score: 0.53)
+- "Says state Senate President Stephen Sweeney gave us the nations highest income tax rates, driving ou..." (Niveau_Moyen, Score: 0.52)</div>
+                    <div class="metrics-row">
+                        <span>📜 History: 0</span>
+                        <span>🔗 Similar: 3</span>
+                        <span>📊 Confidence: 50%</span>
+                    </div>
+                </div>
+                
+                <!-- E-E-A-T -->
+                <div class="section">
+                    <h3>📊 E-E-A-T Scores</h3>
+                    <div class="eeat-grid">
+                        <div class="eeat-item">
+                            <div class="eeat-bar" style="width: 65%"></div>
+                            <span>Experience: 65%</span>
+                        </div>
+                        <div class="eeat-item">
+                            <div class="eeat-bar expertise" style="width: 50%"></div>
+                            <span>Expertise: 50%</span>
+                        </div>
+                        <div class="eeat-item">
+                            <div class="eeat-bar authority" style="width: 55%"></div>
+                            <span>Authority: 55%</span>
+                        </div>
+                        <div class="eeat-item">
+                            <div class="eeat-bar trust" style="width: 60%"></div>
+                            <span>Trust: 60%</span>
+                        </div>
+                    </div>
+                    <div class="eeat-overall">Overall: <strong>56%</strong></div>
+                </div>
+            </div>
+            
+            <div class="section-grid">
+                <!-- NER -->
+                <div class="section">
+                    <h3>🏷️ Named Entities (NER)</h3>
+                    <div class="ner-tags"><span class="ner-tag">👤 António Guterres <small>(Personne)</small></span> <span class="ner-tag">🏢 United Nations <small>(Organisation)</small></span> <span class="ner-tag">📍 New York <small>(Lieu)</small></span> <span class="ner-tag">📅 January 15, 2024 <small>(Date)</small></span> </div>
+                </div>
+                
+                <!-- NLP Analysis -->
+                <div class="section">
+                    <h3>🧪 NLP Analysis</h3>
+                    <div class="nlp-data">
+                        <div>Sentiment: <strong>N/A</strong> (0.00)</div>
+                        <div>Bias: <strong>Neutral</strong> (0.00)</div>
+                        <div>Coherence: <strong>0.80</strong></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Score Factors -->
+            <div class="section">
+                <h3>⚖️ Score Factors (Pondération)</h3>
+                <div class="factors"><div class="factor">⚖️ <strong>Graph Context (History)</strong>: Score: 0.51, Confidence: 50% (15%)</div></div>
+            </div>
+            
+            <div class="sources">Sources: WHOIS Lookup, Fact Check API</div>
+        </div>
+        
+        
+        <footer>
+            <p>SysCRED v2.0 — (c) Dominique S. Loyer — PhD Thesis Prototype</p>
+            <p>Branch: <code>feature/hf-complete-pipeline</code></p>
+        </footer>
+    </div>
+</body>
+</html>

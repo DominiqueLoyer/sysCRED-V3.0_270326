@@ -148,18 +148,30 @@ class NERAnalyzer:
         # Common patterns
         patterns = {
             'PER': [
-                # Known political figures
+                # Known political figures & scientists
                 r'\b(Donald Trump|Joe Biden|Emmanuel Macron|Hillary Clinton|Barack Obama|'
-                r'Vladimir Putin|Angela Merkel|Justin Trudeau|Boris Johnson)\b',
+                r'Vladimir Putin|Angela Merkel|Justin Trudeau|Boris Johnson|'
+                r'António Guterres|Antonio Guterres|Elon Musk|Bill Gates|'
+                r'Tedros Adhanom|Dr\.?\s+\w+|Prof\.?\s+\w+)\b',
             ],
             'ORG': [
                 r'\b(FBI|CIA|NSA|ONU|NATO|OTAN|Google|Facebook|Twitter|Meta|'
                 r'Amazon|Microsoft|Apple|CNN|BBC|Le Monde|New York Times|'
-                r'Parti Républicain|Parti Démocrate|Republican Party|Democratic Party)\b',
+                r'Parti Républicain|Parti Démocrate|Republican Party|Democratic Party|'
+                r'NASA|NOAA|MIT|IPCC|Nature|Science|UQAM|WHO|OMS|'
+                r'United Nations|Nations Unies|UN General Assembly|'
+                r'Intergovernmental Panel on Climate Change|'
+                r'World Health Organization|Organisation mondiale de la santé|'
+                r'European Union|Union européenne|Reuters|Associated Press|AP|'
+                r'Harvard|Stanford|Oxford|Cambridge|Yale|Princeton)\b',
             ],
             'LOC': [
                 r'\b(Capitol|White House|Maison Blanche|Kremlin|Élysée|Pentagon|'
-                r'New York|Washington|Paris|Londres|Moscou|Berlin|Beijing)\b',
+                r'New York|Washington|Paris|Londres|London|Moscou|Moscow|Berlin|Beijing|'
+                r'Toronto|Montréal|Montreal|Québec|Quebec|Ottawa|Vancouver|'
+                r'Los Angeles|Chicago|San Francisco|Tokyo|Sydney|Rome|'
+                r'United States|États-Unis|Canada|France|Germany|China|Russia|'
+                r'Allemagne|Chine|Russie|Japan|Japon|Europe|Africa|Afrique)\b',
             ],
             'DATE': [
                 r'\b(\d{1,2}\s+(janvier|février|mars|avril|mai|juin|juillet|août|'
