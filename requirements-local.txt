@@ -1,0 +1,31 @@
+# SysCRED - Local Development Requirements (lightweight)
+# Heavy ML models (torch, transformers) are optional - system has graceful fallbacks
+
+# === Core Dependencies ===
+requests>=2.28.0
+beautifulsoup4>=4.11.0
+python-whois>=0.8.0
+lxml>=4.9.0
+
+# === RDF/Ontology ===
+rdflib>=6.0.0
+
+# === Web Backend ===
+flask>=2.3.0
+flask-cors>=4.0.0
+python-dotenv>=1.0.0
+
+# === Database ===
+flask-sqlalchemy>=3.0.0
+
+# === ML (lightweight - sentiment/NER via transformers CPU) ===
+transformers>=4.30.0
+torch>=2.0.0
+numpy>=1.24.0
+lime>=0.2.0
+
+# === NER (spaCy) ===
+spacy>=3.6.0
+
+# === Production ===
+gunicorn>=20.1.0
