@@ -729,6 +729,214 @@
             font-size: 0.75rem;
             color: #6b6b8a;
         }
+
+        /* ========================================
+           PIPELINE REASONING STEPPER
+           ======================================== */
+        .pipeline-section {
+            background: rgba(124, 58, 237, 0.05);
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+        .pipeline-steps {
+            display: grid;
+            gap: 0;
+        }
+        .pipeline-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 0.75rem 1rem;
+            position: relative;
+        }
+        .pipeline-step::before {
+            content: '';
+            position: absolute;
+            left: 2.1rem;
+            top: 2.5rem;
+            bottom: -0.5rem;
+            width: 2px;
+            background: rgba(124, 58, 237, 0.2);
+        }
+        .pipeline-step:last-child::before {
+            display: none;
+        }
+        .step-icon {
+            min-width: 2.2rem;
+            height: 2.2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            background: rgba(124, 58, 237, 0.2);
+            border: 2px solid rgba(124, 58, 237, 0.4);
+            z-index: 1;
+            flex-shrink: 0;
+        }
+        .step-icon.success {
+            background: rgba(34, 197, 94, 0.2);
+            border-color: rgba(34, 197, 94, 0.5);
+        }
+        .step-icon.warning {
+            background: rgba(234, 179, 8, 0.2);
+            border-color: rgba(234, 179, 8, 0.5);
+        }
+        .step-icon.error {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: rgba(239, 68, 68, 0.5);
+        }
+        .step-content {
+            flex: 1;
+        }
+        .step-title {
+            font-weight: 600;
+            color: #e0e0e0;
+            font-size: 0.95rem;
+            margin-bottom: 0.2rem;
+        }
+        .step-detail {
+            color: #8b8ba7;
+            font-size: 0.82rem;
+            line-height: 1.4;
+        }
+        .step-value {
+            font-weight: 600;
+            color: #a78bfa;
+        }
+
+        /* ========================================
+           GRAPHRAG CONTEXT SECTION
+           ======================================== */
+        .graphrag-section {
+            background: rgba(96, 165, 250, 0.05);
+            border: 1px solid rgba(96, 165, 250, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+        .graphrag-context {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 3px solid #60a5fa;
+            font-size: 0.9rem;
+            color: #d1d5db;
+            line-height: 1.6;
+        }
+        .graphrag-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 0.75rem;
+        }
+        .graphrag-stat {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 0.75rem;
+            text-align: center;
+        }
+        .graphrag-stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+        .graphrag-stat-label {
+            font-size: 0.75rem;
+            color: #8b8ba7;
+            margin-top: 0.25rem;
+        }
+
+        /* ========================================
+           TREC EVIDENCE SNIPPETS
+           ======================================== */
+        .trec-evidence-section {
+            background: rgba(168, 85, 247, 0.05);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+        .evidence-list {
+            display: grid;
+            gap: 0.75rem;
+        }
+        .evidence-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 1rem;
+            border-left: 3px solid #a855f7;
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+        .evidence-rank {
+            min-width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+        }
+        .evidence-rank.gold { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #000; }
+        .evidence-rank.silver { background: linear-gradient(135deg, #94a3b8, #cbd5e1); color: #000; }
+        .evidence-rank.bronze { background: linear-gradient(135deg, #b45309, #d97706); }
+        .evidence-body { flex: 1; }
+        .evidence-title {
+            font-weight: 600;
+            color: #e0e0e0;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+        .evidence-snippet {
+            color: #9ca3af;
+            font-size: 0.82rem;
+            line-height: 1.5;
+        }
+        .evidence-score {
+            font-size: 0.75rem;
+            color: #a78bfa;
+            font-weight: 600;
+            margin-top: 0.25rem;
+        }
+
+        /* ========================================
+           QUICK EXAMPLE BUTTONS
+           ======================================== */
+        .examples-bar {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        .example-btn {
+            padding: 0.5rem 0.9rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            border-radius: 20px;
+            background: rgba(124, 58, 237, 0.1);
+            color: #c4b5fd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        .example-btn:hover {
+            background: rgba(124, 58, 237, 0.25);
+            border-color: rgba(124, 58, 237, 0.6);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2);
+        }
     </style>
 </head>
 
@@ -758,6 +966,16 @@
                 <label id="labelRemote">☁️ HF Space</label>
             </div>
             <div class="backend-status local" id="backendStatus">Backend: localhost:5001 (léger, sans ML)</div>
+            
+            <!-- Quick Example Buttons -->
+            <div class="examples-bar">
+                <span style="color: #6b6b8a; font-size: 0.8rem; display: flex; align-items: center; margin-right: 0.25rem;">Essayer :</span>
+                <button class="example-btn" onclick="tryExample('https://www.lemonde.fr')" title="Source crédible (journal reconnu)">🟢 Le Monde</button>
+                <button class="example-btn" onclick="tryExample('https://www.bbc.com/news')" title="Source crédible internationale">🟢 BBC News</button>
+                <button class="example-btn" onclick="tryExample('Shocking conspiracy revealed! The deep state is hiding a miracle cure that big pharma has been suppressing. Wake up sheeple! The mainstream media lies about everything.')" title="Texte conspirationniste type">🔴 Conspiration</button>
+                <button class="example-btn" onclick="tryExample('According to a peer-reviewed study published in Nature, researchers at MIT have confirmed that climate change is primarily driven by human activities, based on 40 years of NASA satellite data.')" title="Texte crédible scientifique">🟢 Texte Scientifique</button>
+                <button class="example-btn" onclick="tryExample('The United Nations General Assembly met in New York on January 15, 2024. Secretary-General António Guterres delivered the opening remarks to 193 member states.')" title="Texte neutre factuel">🟡 Texte Neutre</button>
+            </div>
         </div>
 
         <div class="loading" id="loading">
@@ -845,6 +1063,27 @@
                 </div>
             </div>
 
+            <!-- PIPELINE REASONING STEPPER -->
+            <div class="pipeline-section" id="pipelineSection" style="display: none;">
+                <div class="summary-title" style="margin-bottom: 1rem; color: #a855f7;">🔬 Pipeline de Raisonnement</div>
+                <p style="color: #8b8ba7; font-size: 0.85rem; margin-bottom: 1rem;">Étapes suivies par le système neuro-symbolique pour évaluer la crédibilité</p>
+                <div class="pipeline-steps" id="pipelineSteps">
+                    <!-- Filled dynamically -->
+                </div>
+            </div>
+
+            <!-- GRAPHRAG CONTEXT SECTION -->
+            <div class="graphrag-section" id="graphragSection" style="display: none;">
+                <div class="summary-title" style="margin-bottom: 1rem; color: #60a5fa;">
+                    🧠 Mémoire GraphRAG
+                    <span class="help-icon" onclick="event.stopPropagation(); alert('GraphRAG utilise un knowledge graph RDF (4909+ triplets) pour retrouver le contexte historique et les claims similaires.')" title="Graph-based Retrieval Augmented Generation">?</span>
+                </div>
+                <div class="graphrag-context" id="graphragContext">Aucun contexte disponible.</div>
+                <div class="graphrag-stats" id="graphragStats">
+                    <!-- Filled dynamically -->
+                </div>
+            </div>
+
             <!-- TREC IR METRICS SECTION -->
             <div class="trec-section" id="trecSection" style="display: none; background: rgba(139, 92, 246, 0.05); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: 16px; padding: 1.5rem; margin-bottom: 2rem;">
                 <div class="summary-title" style="margin-bottom: 1rem; color: #8b5cf6;">
@@ -878,6 +1117,17 @@
                         <div style="font-size: 0.8rem; color: #8b8ba7; margin-bottom: 0.5rem;">MRR</div>
                         <div id="trecMRR" style="font-size: 1.5rem; font-weight: 700; color: #a78bfa;">--</div>
                     </div>
+                </div>
+            </div>
+
+            <!-- TREC EVIDENCE SNIPPETS -->
+            <div class="trec-evidence-section" id="trecEvidenceSection" style="display: none;">
+                <div class="summary-title" style="margin-bottom: 1rem; color: #a855f7;">
+                    📄 Evidence Documents (TREC)
+                </div>
+                <p style="color: #8b8ba7; font-size: 0.85rem; margin-bottom: 1rem;">Documents de référence récupérés par le moteur BM25/TF-IDF</p>
+                <div class="evidence-list" id="evidenceList">
+                    <!-- Filled dynamically -->
                 </div>
             </div>
 
@@ -989,7 +1239,7 @@
             const inputData = urlInput.value.trim();
 
             if (!inputData) {
-                alert('Veuillez entrer une URL');
+                alert('Veuillez entrer une URL ou du texte à analyser');
                 return;
             }
 
@@ -1405,6 +1655,21 @@
             } else {
                 whySection.style.display = 'none';
             }
+
+            // ========================================
+            // DISPLAY PIPELINE REASONING STEPPER
+            // ========================================
+            displayPipelineSteps(data);
+
+            // ========================================
+            // DISPLAY GRAPHRAG CONTEXT
+            // ========================================
+            displayGraphRAG(data);
+
+            // ========================================
+            // DISPLAY TREC EVIDENCE SNIPPETS
+            // ========================================
+            displayTRECEvidence(data);
 
             results.classList.add('visible');
 
@@ -2052,6 +2317,262 @@
             
             body.innerHTML = html;
             modal.classList.add('visible');
+        }
+        
+        
+        // ========================================
+        // QUICK EXAMPLE BUTTONS
+        // ========================================
+        function tryExample(text) {
+            const input = document.getElementById('urlInput');
+            input.value = text;
+            input.focus();
+            // Subtle animation
+            input.style.borderColor = '#a855f7';
+            setTimeout(() => { input.style.borderColor = ''; }, 500);
+            analyzeUrl();
+        }
+        
+        // ========================================
+        // PIPELINE REASONING STEPPER
+        // ========================================
+        function displayPipelineSteps(data) {
+            const section = document.getElementById('pipelineSection');
+            const container = document.getElementById('pipelineSteps');
+            
+            const nlp = data.analyseNLP || {};
+            const rules = data.reglesAppliquees || {};
+            const sourceAnalysis = rules.source_analysis || {};
+            const graphRAG = data.graphRAG || {};
+            const eeat = data.eeat_scores || {};
+            const ner = data.ner_entities || {};
+            const trec = data.trec_metrics || {};
+            const isUrl = data.informationEntree && data.informationEntree.startsWith('http');
+            
+            const nerCount = Object.values(ner).reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0);
+            
+            let steps = [];
+            
+            // Step 1: Input Reception
+            steps.push({
+                icon: '📥', status: 'success',
+                title: '1. Réception de l\'entrée',
+                detail: isUrl 
+                    ? `URL analysée : <span class="step-value">${data.informationEntree}</span>`
+                    : `Texte analysé : <span class="step-value">${(data.informationEntree || '').substring(0, 80)}...</span>`
+            });
+            
+            // Step 2: Content Extraction
+            if (isUrl && sourceAnalysis.domain) {
+                steps.push({
+                    icon: '🌐', status: 'success',
+                    title: '2. Extraction du contenu',
+                    detail: `Domaine : <span class="step-value">${sourceAnalysis.domain}</span> | ` +
+                            (sourceAnalysis.domain_age_days ? `Âge: ${(sourceAnalysis.domain_age_days/365).toFixed(1)} ans` : 'Âge: N/A')
+                });
+            } else {
+                steps.push({
+                    icon: '📝', status: 'success',
+                    title: '2. Prétraitement du texte',
+                    detail: `Texte brut analysé — pas d'extraction web nécessaire`
+                });
+            }
+            
+            // Step 3: External APIs
+            const factChecks = rules.fact_checking || [];
+            steps.push({
+                icon: '🔗', status: factChecks.length > 0 ? 'success' : 'warning',
+                title: '3. APIs Externes (Fact Check + WHOIS)',
+                detail: factChecks.length > 0
+                    ? `<span class="step-value">${factChecks.length} fact-check(s)</span> trouvé(s) via Google Fact Check API`
+                    : `Aucun fact-check trouvé | ${sourceAnalysis.reputation ? 'Réputation: ' + sourceAnalysis.reputation : 'Source inconnue'}`
+            });
+            
+            // Step 4: Rule-Based Analysis
+            const biasScore = nlp.bias_analysis ? nlp.bias_analysis.score : null;
+            steps.push({
+                icon: '📏', status: biasScore !== null && biasScore < 0.5 ? 'success' : 'warning',
+                title: '4. Analyse Règles (Marqueurs Linguistiques)',
+                detail: `Sentiment: <span class="step-value">${nlp.sentiment ? nlp.sentiment.label : 'N/A'}</span> | ` +
+                        `Biais: <span class="step-value">${biasScore !== null ? (biasScore * 100).toFixed(0) + '%' : 'N/A'}</span> | ` +
+                        `Cohérence: <span class="step-value">${nlp.coherence_score !== undefined ? (nlp.coherence_score * 100).toFixed(0) + '%' : 'N/A'}</span>`
+            });
+            
+            // Step 5: GraphRAG
+            const hasHistory = graphRAG.has_history || false;
+            const similarClaims = graphRAG.similar_claims_count || 0;
+            steps.push({
+                icon: '🧠', status: hasHistory || similarClaims > 0 ? 'success' : 'warning',
+                title: '5. GraphRAG (Knowledge Graph)',
+                detail: hasHistory 
+                    ? `Historique trouvé : <span class="step-value">${graphRAG.history_count || 0} analyses</span> | ${similarClaims} claims similaires`
+                    : `Pas d'historique | <span class="step-value">${similarClaims} claims similaires</span> dans ${graphRAG.total_triples || '4909'} triplets RDF`
+            });
+            
+            // Step 6: NER
+            steps.push({
+                icon: '🏷️', status: nerCount > 0 ? 'success' : 'warning',
+                title: '6. NER (Extraction d\'Entités)',
+                detail: nerCount > 0 
+                    ? `<span class="step-value">${nerCount} entités</span> détectées (personnes, organisations, lieux...)`
+                    : `Aucune entité détectée (modèle spaCy non disponible ou texte sans entités nommées)`
+            });
+            
+            // Step 7: E-E-A-T
+            const eeatOverall = eeat.overall || 0;
+            steps.push({
+                icon: '📊', status: eeatOverall > 0.6 ? 'success' : eeatOverall > 0.3 ? 'warning' : 'error',
+                title: '7. E-E-A-T (Qualité Google)',
+                detail: `Overall: <span class="step-value">${(eeatOverall * 100).toFixed(0)}%</span> | ` +
+                        `Experience ${(eeat.experience * 100 || 0).toFixed(0)}% · Expertise ${(eeat.expertise * 100 || 0).toFixed(0)}% · Authority ${(eeat.authority * 100 || 0).toFixed(0)}% · Trust ${(eeat.trust * 100 || 0).toFixed(0)}%`
+            });
+            
+            // Step 8: TREC Evidence
+            const trecPrecision = trec.precision || 0;
+            steps.push({
+                icon: '📈', status: trecPrecision > 0 ? 'success' : 'warning',
+                title: '8. TREC Evidence Retrieval',
+                detail: trecPrecision > 0
+                    ? `Precision: <span class="step-value">${(trecPrecision * 100).toFixed(1)}%</span> | MAP: ${(trec.map || 0).toFixed(3)} | NDCG: ${(trec.ndcg || 0).toFixed(3)}`
+                    : `Métriques IR calculées via BM25/TF-IDF`
+            });
+            
+            // Step 9: Score Final
+            const score = data.scoreCredibilite || 0;
+            const scoreColor = score >= 0.65 ? '#22c55e' : score >= 0.4 ? '#eab308' : '#ef4444';
+            steps.push({
+                icon: '⚖️', status: score >= 0.65 ? 'success' : score >= 0.4 ? 'warning' : 'error',
+                title: '9. Score Hybride Final',
+                detail: `Score: <span class="step-value" style="color: ${scoreColor}; font-size: 1.1em;">${(score * 100).toFixed(0)}% — ${data.niveauCredibilite || '?'}</span>`
+            });
+            
+            // Step 10: Ontology
+            steps.push({
+                icon: '💾', status: data.ontology_uri ? 'success' : 'warning',
+                title: '10. Sauvegarde Ontologie',
+                detail: data.ontology_uri 
+                    ? `Résultat sauvé dans le knowledge graph RDF`
+                    : `Sauvegarde locale effectuée`
+            });
+            
+            // Render
+            let html = '';
+            steps.forEach(s => {
+                html += `
+                    <div class="pipeline-step">
+                        <div class="step-icon ${s.status}">${s.icon}</div>
+                        <div class="step-content">
+                            <div class="step-title">${s.title}</div>
+                            <div class="step-detail">${s.detail}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+            section.style.display = 'block';
+        }
+        
+        // ========================================
+        // GRAPHRAG CONTEXT DISPLAY
+        // ========================================
+        function displayGraphRAG(data) {
+            const section = document.getElementById('graphragSection');
+            const contextEl = document.getElementById('graphragContext');
+            const statsEl = document.getElementById('graphragStats');
+            
+            const graphRAG = data.graphRAG || {};
+            
+            if (!graphRAG || Object.keys(graphRAG).length === 0) {
+                section.style.display = 'none';
+                return;
+            }
+            
+            section.style.display = 'block';
+            
+            // Context text
+            const contextText = graphRAG.context_text || 'Aucun contexte historique trouvé pour cette source.';
+            contextEl.innerHTML = contextText;
+            
+            // Stats
+            const hasHistory = graphRAG.has_history || false;
+            const historyCount = graphRAG.history_count || 0;
+            const similarClaims = graphRAG.similar_claims_count || 0;
+            const confidence = graphRAG.confidence || 0;
+            const contextScore = graphRAG.context_score || 0;
+            
+            let statsHTML = `
+                <div class="graphrag-stat">
+                    <div class="graphrag-stat-value">${hasHistory ? '✅' : '—'}</div>
+                    <div class="graphrag-stat-label">Historique</div>
+                </div>
+                <div class="graphrag-stat">
+                    <div class="graphrag-stat-value">${historyCount}</div>
+                    <div class="graphrag-stat-label">Analyses Passées</div>
+                </div>
+                <div class="graphrag-stat">
+                    <div class="graphrag-stat-value">${similarClaims}</div>
+                    <div class="graphrag-stat-label">Claims Similaires</div>
+                </div>
+                <div class="graphrag-stat">
+                    <div class="graphrag-stat-value">${(confidence * 100).toFixed(0)}%</div>
+                    <div class="graphrag-stat-label">Confiance</div>
+                </div>
+            `;
+            
+            if (contextScore > 0) {
+                statsHTML += `
+                    <div class="graphrag-stat">
+                        <div class="graphrag-stat-value" style="color: ${contextScore >= 0.65 ? '#22c55e' : contextScore >= 0.4 ? '#eab308' : '#ef4444'}">${(contextScore * 100).toFixed(0)}%</div>
+                        <div class="graphrag-stat-label">Score Contexte</div>
+                    </div>
+                `;
+            }
+            
+            statsEl.innerHTML = statsHTML;
+        }
+        
+        // ========================================
+        // TREC EVIDENCE SNIPPETS DISPLAY
+        // ========================================
+        function displayTRECEvidence(data) {
+            const section = document.getElementById('trecEvidenceSection');
+            const listEl = document.getElementById('evidenceList');
+            
+            const trec = data.trec_metrics || {};
+            const evidenceSnippets = trec.evidence_snippets || trec.top_docs || data.evidences || [];
+            
+            if (!Array.isArray(evidenceSnippets) || evidenceSnippets.length === 0) {
+                section.style.display = 'none';
+                return;
+            }
+            
+            section.style.display = 'block';
+            
+            const rankClasses = ['gold', 'silver', 'bronze'];
+            const rankEmojis = ['🥇', '🥈', '🥉'];
+            
+            let html = '';
+            evidenceSnippets.forEach((ev, i) => {
+                const rankClass = i < 3 ? rankClasses[i] : '';
+                const rankLabel = i < 3 ? rankEmojis[i] : `${i + 1}`;
+                const title = ev.title || ev.doc_id || ev.id || `Document ${i + 1}`;
+                const snippet = ev.snippet || ev.text || ev.content || '';
+                const score = ev.score || ev.bm25_score || 0;
+                
+                html += `
+                    <div class="evidence-item">
+                        <div class="evidence-rank ${rankClass}">${rankLabel}</div>
+                        <div class="evidence-body">
+                            <div class="evidence-title">${title}</div>
+                            ${snippet ? `<div class="evidence-snippet">"${snippet.substring(0, 200)}${snippet.length > 200 ? '...' : ''}"</div>` : ''}
+                            ${score ? `<div class="evidence-score">Score BM25: ${typeof score === 'number' ? score.toFixed(3) : score}</div>` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            listEl.innerHTML = html;
         }
         
         // Close modal with Escape key

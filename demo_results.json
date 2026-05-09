@@ -1,8 +1,8 @@
 [
   {
-    "idRapport": "report_1778272605",
+    "idRapport": "report_1778361200",
     "informationEntree": "According to a peer-reviewed study published in Nature, climate change is primarily caused by human activities. The research, led by Dr. Smith at MIT, analyzed 40 years of verified data from NASA and NOAA. The Intergovernmental Panel on Climate Change confirmed these findings in their 2023 report.",
-    "dateGeneration": "2026-05-08T16:36:45.938576",
+    "dateGeneration": "2026-05-09T17:13:20.702237",
     "scoreCredibilite": 0.54,
     "niveauCredibilite": "Moyenne",
     "resumeAnalyse": "L'analyse suggère une crédibilité MOYENNE. Réputation source : N/A (User Input).",
@@ -36,6 +36,12 @@
       {
         "type": "Fact Check API",
         "results_count": 0
+      },
+      {
+        "type": "TREC Evidence Retrieval",
+        "method": "BM25/TF-IDF",
+        "corpus": "AP88-90",
+        "results_count": 10
       }
     ],
     "reglesAppliquees": {
@@ -52,8 +58,8 @@
       "fact_checking": [],
       "graph_context_data": {
         "history_score": 0.5,
-        "pattern_score": 0.5133333333333333,
-        "combined_score": 0.5133333333333333,
+        "pattern_score": 0.5066666666666667,
+        "combined_score": 0.5066666666666667,
         "confidence": 0.5,
         "has_history": false,
         "history_count": 0,
@@ -72,14 +78,147 @@
       "sentiment_explanation_preview": []
     },
     "graphRAG": {
-      "context_text": "Found 3 similar claims in history:\n- \"The United Nations General Assembly met in New York on January 15, 2024 to discuss climate policy. R...\" (Niveau_Moyen, Score: 0.49)\n- \"According to a peer-reviewed study published in Nature, climate change is primarily caused by human ...\" (Niveau_Moyen, Score: 0.53)\n- \"According to a peer-reviewed study published in Nature, climate change is primarily caused by human ...\" (Niveau_Moyen, Score: 0.52)",
-      "context_score": 0.5133333333333333,
+      "context_text": "Found 3 similar claims in history:\n- \"The United Nations General Assembly met in New York on January 15, 2024 to discuss climate policy. R...\" (Niveau_Moyen, Score: 0.49)\n- \"According to a peer-reviewed study published in Nature, climate change is primarily caused by human ...\" (Niveau_Moyen, Score: 0.54)\n- \"The United Nations General Assembly met in New York on January 15, 2024 to discuss climate policy. R...\" (Niveau_Moyen, Score: 0.49)",
+      "context_score": 0.5066666666666667,
       "confidence": 0.5,
       "has_history": false,
       "history_count": 0,
       "similar_claims_count": 3
     },
-    "evidences": [],
+    "evidences": [
+      {
+        "doc_id": "FC-CLIMATE-001",
+        "text": "Multiple studies published in peer-reviewed journals confirm that 97% of climate scientists agree that climate change is real and primarily caused by human activities. The Intergovernmental Panel on Climate Change (IPCC) has stated that human influence on the climate system is clear and growing. Evidence includes rising global temperatures, shrinking ice sheets, and rising sea levels.",
+        "score": 49.2762,
+        "rank": 1,
+        "source": "Unknown",
+        "model": "bm25"
+      },
+      {
+        "doc_id": "FC-CLIMATE-003",
+        "text": "Research from the World Meteorological Organization (WMO) demonstrates that climate change is increasing the frequency and intensity of extreme weather events including hurricanes, heatwaves, floods, and droughts. Attribution science can now link specific events to human-caused climate change with high confidence.",
+        "score": 22.7516,
+        "rank": 2,
+        "source": "Unknown",
+        "model": "bm25"
+      },
+      {
+        "doc_id": "FC-ENV-001",
+        "text": "The IPBES Global Assessment reports that around 1 million animal and plant species are threatened with extinction. Current extinction rates are 100 to 1,000 times higher than natural background rates. Major drivers include habitat destruction, overexploitation, climate change, pollution, and invasive species. Protected areas cover approximately 17% of land but only 8% of ocean.",
+        "score": 21.9789,
+        "rank": 3,
+        "source": "Unknown",
+        "model": "bm25"
+      },
+      {
+        "doc_id": "FC-EDU-001",
+        "text": "The peer review process is a fundamental quality control mechanism in scientific publishing. Expert reviewers evaluate research methodology, data analysis, and conclusions before publication. While not perfect, peer review helps identify errors, methodological flaws, and unsupported claims. Major journals like Nature, Science, and The Lancet use rigorous multi-stage review processes.",
+        "score": 9.4427,
+        "rank": 4,
+        "source": "Unknown",
+        "model": "bm25"
+      },
+      {
+        "doc_id": "FC-EDU-002",
+        "text": "The open access movement promotes free, unrestricted access to scholarly research. Initiatives like Plan S, arXiv, and institutional repositories aim to democratize knowledge. Preprint servers allow rapid dissemination of research findings before formal peer review. Transparency in methodology and data sharing strengthens scientific credibility.",
+        "score": 9.4096,
+        "rank": 5,
+        "source": "Unknown",
+        "model": "bm25"
+      },
+      {
+        "doc_id": "FC-CLIMATE-002",
+        "text": "NASA's satellite observations over 40 years show a consistent warming trend in global surface temperatures. The agency's Goddard Institute for Space Studies reports that 2023 was the warmest year on record. Arctic sea ice extent has declined by approximately 13% per decade since satellite records began in 1979.",
+        "score": 9.3014,
+        "rank": 6,
+        "source": "Unknown",
+        "model": "bm25"
+      },
+      {
+        "doc_id": "FC-EARTH-002",
+        "text": "The Apollo Moon landings (1969-1972) are verified by independent evidence including: retroreflectors left on the Moon used by observatories worldwide, Moon rocks analyzed by international geologists, tracking by independent space agencies including the Soviet Union, and thousands of NASA employees and contractors. No credible scientific evidence contradicts the Moon landings.",
+        "score": 8.3732,
+        "rank": 7,
+        "source": "Unknown",
+        "model": "bm25"
+      },
+      {
+        "doc_id": "FC-MEDIA-002",
+        "text": "Studies by the Reuters Institute for the Study of Journalism and Pew Research Center find that established mainstream media outlets maintain higher accuracy rates than alternative media sources. Major news organizations employ fact-checkers, editors, and legal review processes. However, all media can contain errors and exhibit biases in story selection.",
+        "score": 7.7484,
+        "rank": 8,
+        "source": "Unknown",
+        "model": "bm25"
+      },
+      {
+        "doc_id": "FC-SOCIAL-001",
+        "text": "The UN International Organization for Migration (IOM) provides comprehensive data on global migration patterns. As of 2024, there are approximately 281 million international migrants worldwide, representing 3.6% of the global population. Migration policies vary significantly by country. Claims about immigration should be verified against official data from national statistics agencies.",
+        "score": 7.6809,
+        "rank": 9,
+        "source": "Unknown",
+        "model": "bm25"
+      },
+      {
+        "doc_id": "FC-EARTH-001",
+        "text": "The spherical shape of Earth is confirmed by multiple independent lines of evidence: satellite imagery from NASA, ESA, and multiple space agencies; circumnavigation; time zone differences; star visibility variation by latitude; ship hull disappearing over horizon; lunar eclipse shadow; GPS satellite network calculations; and direct observation by thousands of astronauts.",
+        "score": 7.3663,
+        "rank": 10,
+        "source": "Unknown",
+        "model": "bm25"
+      }
+    ],
+    "trec_metrics": {
+      "precision": 0.4,
+      "recall": 0.6666666666666666,
+      "map": 0.611111111111111,
+      "ndcg": 0.7918268294169465,
+      "mrr": 1.0,
+      "tfidf_score": 0,
+      "evidence_snippets": [
+        {
+          "doc_id": "FC-CLIMATE-001",
+          "text": "Multiple studies published in peer-reviewed journals confirm that 97% of climate scientists agree that climate change is real and primarily caused by human activities. The Intergovernmental Panel on Climate Change (IPCC) has stated that human influence on the climate system is clear and growing. Evidence includes rising global temperatures, shrinking ice sheets, and rising sea levels.",
+          "score": 49.2762,
+          "rank": 1,
+          "source": "Unknown",
+          "model": "bm25"
+        },
+        {
+          "doc_id": "FC-CLIMATE-003",
+          "text": "Research from the World Meteorological Organization (WMO) demonstrates that climate change is increasing the frequency and intensity of extreme weather events including hurricanes, heatwaves, floods, and droughts. Attribution science can now link specific events to human-caused climate change with high confidence.",
+          "score": 22.7516,
+          "rank": 2,
+          "source": "Unknown",
+          "model": "bm25"
+        },
+        {
+          "doc_id": "FC-ENV-001",
+          "text": "The IPBES Global Assessment reports that around 1 million animal and plant species are threatened with extinction. Current extinction rates are 100 to 1,000 times higher than natural background rates. Major drivers include habitat destruction, overexploitation, climate change, pollution, and invasive species. Protected areas cover approximately 17% of land but only 8% of ocean.",
+          "score": 21.9789,
+          "rank": 3,
+          "source": "Unknown",
+          "model": "bm25"
+        },
+        {
+          "doc_id": "FC-EDU-001",
+          "text": "The peer review process is a fundamental quality control mechanism in scientific publishing. Expert reviewers evaluate research methodology, data analysis, and conclusions before publication. While not perfect, peer review helps identify errors, methodological flaws, and unsupported claims. Major journals like Nature, Science, and The Lancet use rigorous multi-stage review processes.",
+          "score": 9.4427,
+          "rank": 4,
+          "source": "Unknown",
+          "model": "bm25"
+        },
+        {
+          "doc_id": "FC-EDU-002",
+          "text": "The open access movement promotes free, unrestricted access to scholarly research. Initiatives like Plan S, arXiv, and institutional repositories aim to democratize knowledge. Preprint servers allow rapid dissemination of research findings before formal peer review. Transparency in methodology and data sharing strengthens scientific credibility.",
+          "score": 9.4096,
+          "rank": 5,
+          "source": "Unknown",
+          "model": "bm25"
+        }
+      ],
+      "model": "bm25",
+      "search_time_ms": 80.4
+    },
     "metadonnees": {},
     "ner_entities": {
       "PER": [
@@ -154,19 +293,19 @@
       "overall_pct": "58%"
     },
     "similar_claims_uris": [
-      "https://syscred.uqam.ca/ontology#Report_20260508_162829_3",
-      "https://syscred.uqam.ca/ontology#Report_20260508_162828_1",
-      "https://syscred.uqam.ca/ontology#Report_20260508_161244_2"
+      "https://syscred.uqam.ca/ontology#Report_20260509_164815_3",
+      "https://syscred.uqam.ca/ontology#Report_20260509_164813_1",
+      "https://syscred.uqam.ca/ontology#Report_20260508_163647_3"
     ],
-    "ontology_uri": "https://syscred.uqam.ca/ontology#Report_20260508_163645_1",
+    "ontology_uri": "https://syscred.uqam.ca/ontology#Report_20260509_171320_1",
     "_test_name": "🟢 Source Crédible (Nature/NASA)",
     "_expected": "high",
-    "_elapsed_ms": 842
+    "_elapsed_ms": 857
   },
   {
-    "idRapport": "report_1778272606",
+    "idRapport": "report_1778361201",
     "informationEntree": "Shocking conspiracy revealed! The deep state doesn't want you to know about this miracle cure that big pharma has been hiding. Wake up sheeple! The mainstream media lies about everything. This is the censored truth they want to suppress.",
-    "dateGeneration": "2026-05-08T16:36:46.502388",
+    "dateGeneration": "2026-05-09T17:13:21.374600",
     "scoreCredibilite": 0.33,
     "niveauCredibilite": "Faible-Moyenne",
     "resumeAnalyse": "L'analyse suggère une crédibilité FAIBLE à MOYENNE. Réputation source : N/A (User Input). 1 vérification(s) de faits trouvée(s).",
@@ -190,9 +329,9 @@
         },
         {
           "factor": "Graph Context (History)",
-          "value": "Score: 0.38, Confidence: 50%",
+          "value": "Score: 0.44, Confidence: 50%",
           "weight": "15%",
-          "impact": "-",
+          "impact": "0",
           "history_count": 0,
           "similar_count": 3
         }
@@ -206,6 +345,12 @@
       {
         "type": "Fact Check API",
         "results_count": 1
+      },
+      {
+        "type": "TREC Evidence Retrieval",
+        "method": "BM25/TF-IDF",
+        "corpus": "AP88-90",
+        "results_count": 10
       }
     ],
     "reglesAppliquees": {
@@ -229,8 +374,8 @@
       ],
       "graph_context_data": {
         "history_score": 0.5,
-        "pattern_score": 0.38000000000000006,
-        "combined_score": 0.38000000000000006,
+        "pattern_score": 0.4366666666666667,
+        "combined_score": 0.4366666666666667,
         "confidence": 0.5,
         "has_history": false,
         "history_count": 0,
@@ -249,14 +394,147 @@
       "sentiment_explanation_preview": []
     },
     "graphRAG": {
-      "context_text": "Found 3 similar claims in history:\n- \"The United Nations General Assembly met in New York on January 15, 2024 to discuss climate policy. R...\" (Niveau_Moyen, Score: 0.49)\n- \"Shocking conspiracy revealed! The deep state doesn't want you to know about this miracle cure that b...\" (Niveau_Bas, Score: 0.33)\n- \"Shocking conspiracy revealed! They dont want you to know this secret government plan!...\" (Niveau_Bas, Score: 0.32)",
-      "context_score": 0.38000000000000006,
+      "context_text": "Found 3 similar claims in history:\n- \"The United Nations General Assembly met in New York on January 15, 2024 to discuss climate policy. R...\" (Niveau_Moyen, Score: 0.49)\n- \"Shocking conspiracy revealed! The deep state doesn't want you to know about this miracle cure that b...\" (Niveau_Bas, Score: 0.33)\n- \"The United Nations General Assembly met in New York on January 15, 2024 to discuss climate policy. R...\" (Niveau_Moyen, Score: 0.49)",
+      "context_score": 0.4366666666666667,
       "confidence": 0.5,
       "has_history": false,
       "history_count": 0,
       "similar_claims_count": 3
     },
-    "evidences": [],
+    "evidences": [
+      {
+        "doc_id": "FC-HEALTH-003",
+        "text": "The FDA and major medical organizations warn against unproven miracle cure claims. Products marketed as miracle cures for cancer, diabetes, or other serious conditions without FDA approval are often fraudulent. Consumers should consult healthcare professionals and verify claims through peer-reviewed research before using unproven treatments.",
+        "score": 23.383,
+        "rank": 1,
+        "source": "Unknown",
+        "model": "bm25"
+      },
+      {
+        "doc_id": "FC-ECON-001",
+        "text": "Central banks such as the Federal Reserve, European Central Bank, and Bank of Canada use monetary policy tools including interest rates and quantitative easing to manage inflation and economic stability. Their decisions are based on economic data and published with transparency. Conspiracy theories about central banks often misrepresent standard monetary policy mechanisms.",
+        "score": 21.0796,
+        "rank": 2,
+        "source": "Unknown",
+        "model": "bm25"
+      },
+      {
+        "doc_id": "FC-POLITICS-004",
+        "text": "The 'deep state' conspiracy theory alleges a hidden network of government officials working against elected leaders. Academic analysis by political scientists shows no credible evidence of a coordinated deep state. Government bureaucracies operate through established legal frameworks with oversight mechanisms. The term is often used to discredit legitimate governmental institutions and processes.",
+        "score": 20.1163,
+        "rank": 3,
+        "source": "Unknown",
+        "model": "bm25"
+      },
+      {
+        "doc_id": "FC-SOCIAL-001",
+        "text": "The UN International Organization for Migration (IOM) provides comprehensive data on global migration patterns. As of 2024, there are approximately 281 million international migrants worldwide, representing 3.6% of the global population. Migration policies vary significantly by country. Claims about immigration should be verified against official data from national statistics agencies.",
+        "score": 9.2513,
+        "rank": 4,
+        "source": "Unknown",
+        "model": "bm25"
+      },
+      {
+        "doc_id": "FC-CONSPIRACY-002",
+        "text": "While the pharmaceutical industry has legitimate issues including drug pricing, marketing practices, and conflicts of interest, conspiracy theories claiming that pharmaceutical companies deliberately suppress cures or create diseases are not supported by evidence. Drug development is overseen by regulatory agencies (FDA, EMA) with rigorous clinical trial requirements and post-market surveillance.",
+        "score": 7.9132,
+        "rank": 5,
+        "source": "Unknown",
+        "model": "bm25"
+      },
+      {
+        "doc_id": "FC-MEDIA-002",
+        "text": "Studies by the Reuters Institute for the Study of Journalism and Pew Research Center find that established mainstream media outlets maintain higher accuracy rates than alternative media sources. Major news organizations employ fact-checkers, editors, and legal review processes. However, all media can contain errors and exhibit biases in story selection.",
+        "score": 6.4731,
+        "rank": 6,
+        "source": "Unknown",
+        "model": "bm25"
+      },
+      {
+        "doc_id": "FC-CONSPIRACY-001",
+        "text": "Research in cognitive psychology shows that conspiracy theories often share common structural features: unfalsifiable claims, attribution of events to secret powerful groups, distrust of official explanations, and circular reasoning. Studies from Cambridge and Harvard find that conspiratorial thinking is associated with pattern-seeking behavior and distrust of institutions rather than evidence-based reasoning.",
+        "score": 6.3434,
+        "rank": 7,
+        "source": "Unknown",
+        "model": "bm25"
+      },
+      {
+        "doc_id": "FC-ECON-002",
+        "text": "The Financial Stability Board and major financial regulators have warned about cryptocurrency risks including volatility, fraud, and lack of consumer protection. While blockchain technology has legitimate applications, many cryptocurrency schemes have resulted in significant investor losses. The SEC and other regulators are developing frameworks for crypto asset regulation.",
+        "score": 4.9562,
+        "rank": 8,
+        "source": "Unknown",
+        "model": "bm25"
+      },
+      {
+        "doc_id": "FC-POLITICS-003",
+        "text": "Major fact-checking organizations including PolitiFact, Snopes, FactCheck.org, AFP Fact Check, and Full Fact use transparent methodology to verify claims. The International Fact-Checking Network (IFCN) at the Poynter Institute sets standards through its Code of Principles, requiring non-partisanship, source transparency, and open corrections.",
+        "score": 3.6958,
+        "rank": 9,
+        "source": "Unknown",
+        "model": "bm25"
+      },
+      {
+        "doc_id": "FC-MEDIA-001",
+        "text": "The Society of Professional Journalists' Code of Ethics outlines four principles: seek truth and report it, minimize harm, act independently, and be accountable and transparent. Quality journalism requires verification of information from multiple sources, clear separation of news and opinion, and prompt correction of errors.",
+        "score": 3.4186,
+        "rank": 10,
+        "source": "Unknown",
+        "model": "bm25"
+      }
+    ],
+    "trec_metrics": {
+      "precision": 0.2,
+      "recall": 0.6666666666666666,
+      "map": 0.4666666666666666,
+      "ndcg": 0.819876640193745,
+      "mrr": 1.0,
+      "tfidf_score": 0,
+      "evidence_snippets": [
+        {
+          "doc_id": "FC-HEALTH-003",
+          "text": "The FDA and major medical organizations warn against unproven miracle cure claims. Products marketed as miracle cures for cancer, diabetes, or other serious conditions without FDA approval are often fraudulent. Consumers should consult healthcare professionals and verify claims through peer-reviewed research before using unproven treatments.",
+          "score": 23.383,
+          "rank": 1,
+          "source": "Unknown",
+          "model": "bm25"
+        },
+        {
+          "doc_id": "FC-ECON-001",
+          "text": "Central banks such as the Federal Reserve, European Central Bank, and Bank of Canada use monetary policy tools including interest rates and quantitative easing to manage inflation and economic stability. Their decisions are based on economic data and published with transparency. Conspiracy theories about central banks often misrepresent standard monetary policy mechanisms.",
+          "score": 21.0796,
+          "rank": 2,
+          "source": "Unknown",
+          "model": "bm25"
+        },
+        {
+          "doc_id": "FC-POLITICS-004",
+          "text": "The 'deep state' conspiracy theory alleges a hidden network of government officials working against elected leaders. Academic analysis by political scientists shows no credible evidence of a coordinated deep state. Government bureaucracies operate through established legal frameworks with oversight mechanisms. The term is often used to discredit legitimate governmental institutions and processes.",
+          "score": 20.1163,
+          "rank": 3,
+          "source": "Unknown",
+          "model": "bm25"
+        },
+        {
+          "doc_id": "FC-SOCIAL-001",
+          "text": "The UN International Organization for Migration (IOM) provides comprehensive data on global migration patterns. As of 2024, there are approximately 281 million international migrants worldwide, representing 3.6% of the global population. Migration policies vary significantly by country. Claims about immigration should be verified against official data from national statistics agencies.",
+          "score": 9.2513,
+          "rank": 4,
+          "source": "Unknown",
+          "model": "bm25"
+        },
+        {
+          "doc_id": "FC-CONSPIRACY-002",
+          "text": "While the pharmaceutical industry has legitimate issues including drug pricing, marketing practices, and conflicts of interest, conspiracy theories claiming that pharmaceutical companies deliberately suppress cures or create diseases are not supported by evidence. Drug development is overseen by regulatory agencies (FDA, EMA) with rigorous clinical trial requirements and post-market surveillance.",
+          "score": 7.9132,
+          "rank": 5,
+          "source": "Unknown",
+          "model": "bm25"
+        }
+      ],
+      "model": "bm25",
+      "search_time_ms": 74.0
+    },
     "metadonnees": {},
     "ner_entities": {},
     "eeat_scores": {
@@ -272,19 +550,19 @@
       "overall_pct": "56%"
     },
     "similar_claims_uris": [
-      "https://syscred.uqam.ca/ontology#Report_20260508_162829_3",
-      "https://syscred.uqam.ca/ontology#Report_20260508_162828_2",
-      "https://syscred.uqam.ca/ontology#Report_20260508_161243_1"
+      "https://syscred.uqam.ca/ontology#Report_20260509_164815_3",
+      "https://syscred.uqam.ca/ontology#Report_20260509_164814_2",
+      "https://syscred.uqam.ca/ontology#Report_20260508_163647_3"
     ],
-    "ontology_uri": "https://syscred.uqam.ca/ontology#Report_20260508_163646_2",
+    "ontology_uri": "https://syscred.uqam.ca/ontology#Report_20260509_171321_2",
     "_test_name": "🔴 Texte Conspirationniste",
     "_expected": "low",
-    "_elapsed_ms": 533
+    "_elapsed_ms": 643
   },
   {
-    "idRapport": "report_1778272607",
+    "idRapport": "report_1778361201",
     "informationEntree": "The United Nations General Assembly met in New York on January 15, 2024 to discuss climate policy. Representatives from 193 member states attended the session. Secretary-General António Guterres delivered the opening remarks.",
-    "dateGeneration": "2026-05-08T16:36:47.038979",
+    "dateGeneration": "2026-05-09T17:13:21.980734",
     "scoreCredibilite": 0.49,
     "niveauCredibilite": "Moyenne",
     "resumeAnalyse": "L'analyse suggère une crédibilité MOYENNE. Réputation source : N/A (User Input).",
@@ -302,7 +580,7 @@
       "factors": [
         {
           "factor": "Graph Context (History)",
-          "value": "Score: 0.51, Confidence: 50%",
+          "value": "Score: 0.49, Confidence: 50%",
           "weight": "15%",
           "impact": "0",
           "history_count": 0,
@@ -318,6 +596,12 @@
       {
         "type": "Fact Check API",
         "results_count": 0
+      },
+      {
+        "type": "TREC Evidence Retrieval",
+        "method": "BM25/TF-IDF",
+        "corpus": "AP88-90",
+        "results_count": 10
       }
     ],
     "reglesAppliquees": {
@@ -334,8 +618,8 @@
       "fact_checking": [],
       "graph_context_data": {
         "history_score": 0.5,
-        "pattern_score": 0.5133333333333333,
-        "combined_score": 0.5133333333333333,
+        "pattern_score": 0.49,
+        "combined_score": 0.49,
         "confidence": 0.5,
         "has_history": false,
         "history_count": 0,
@@ -354,14 +638,147 @@
       "sentiment_explanation_preview": []
     },
     "graphRAG": {
-      "context_text": "Found 3 similar claims in history:\n- \"The United Nations General Assembly met in New York on January 15, 2024 to discuss climate policy. R...\" (Niveau_Moyen, Score: 0.49)\n- \"The United States of America, right now, has the strongest, most durable economy in the world....\" (Niveau_Moyen, Score: 0.53)\n- \"Says state Senate President Stephen Sweeney gave us the nations highest income tax rates, driving ou...\" (Niveau_Moyen, Score: 0.52)",
-      "context_score": 0.5133333333333333,
+      "context_text": "Found 3 similar claims in history:\n- \"The United Nations General Assembly met in New York on January 15, 2024 to discuss climate policy. R...\" (Niveau_Moyen, Score: 0.49)\n- \"The United Nations General Assembly met in New York on January 15, 2024 to discuss climate policy. R...\" (Niveau_Moyen, Score: 0.49)\n- \"The United Nations General Assembly met in New York on January 15, 2024 to discuss climate policy. R...\" (Niveau_Moyen, Score: 0.49)",
+      "context_score": 0.49,
       "confidence": 0.5,
       "has_history": false,
       "history_count": 0,
       "similar_claims_count": 3
     },
-    "evidences": [],
+    "evidences": [
+      {
+        "doc_id": "FC-POLITICS-001",
+        "text": "The United Nations General Assembly (UNGA) is the main deliberative, policymaking, and representative organ of the UN. It comprises all 193 Member States and provides a unique forum for multilateral discussion. The Assembly meets in regular session from September to December each year. Secretary-General António Guterres serves as the chief administrative officer.",
+        "score": 37.8496,
+        "rank": 1,
+        "source": "Unknown",
+        "model": "bm25"
+      },
+      {
+        "doc_id": "FC-CLIMATE-001",
+        "text": "Multiple studies published in peer-reviewed journals confirm that 97% of climate scientists agree that climate change is real and primarily caused by human activities. The Intergovernmental Panel on Climate Change (IPCC) has stated that human influence on the climate system is clear and growing. Evidence includes rising global temperatures, shrinking ice sheets, and rising sea levels.",
+        "score": 15.3437,
+        "rank": 2,
+        "source": "Unknown",
+        "model": "bm25"
+      },
+      {
+        "doc_id": "FC-ENV-002",
+        "text": "The United Nations Environment Programme estimates that 11 million metric tons of plastic enter the oceans annually. Microplastics have been found in marine organisms, drinking water, and human blood. International efforts including the UN Global Plastics Treaty aim to address plastic pollution through reduction, reuse, and improved waste management.",
+        "score": 13.3501,
+        "rank": 3,
+        "source": "Unknown",
+        "model": "bm25"
+      },
+      {
+        "doc_id": "FC-CLIMATE-003",
+        "text": "Research from the World Meteorological Organization (WMO) demonstrates that climate change is increasing the frequency and intensity of extreme weather events including hurricanes, heatwaves, floods, and droughts. Attribution science can now link specific events to human-caused climate change with high confidence.",
+        "score": 8.6644,
+        "rank": 4,
+        "source": "Unknown",
+        "model": "bm25"
+      },
+      {
+        "doc_id": "FC-ENV-001",
+        "text": "The IPBES Global Assessment reports that around 1 million animal and plant species are threatened with extinction. Current extinction rates are 100 to 1,000 times higher than natural background rates. Major drivers include habitat destruction, overexploitation, climate change, pollution, and invasive species. Protected areas cover approximately 17% of land but only 8% of ocean.",
+        "score": 6.3637,
+        "rank": 5,
+        "source": "Unknown",
+        "model": "bm25"
+      },
+      {
+        "doc_id": "FC-HEALTH-001",
+        "text": "The World Health Organization states that vaccines are one of the most effective ways to prevent disease. Extensive clinical trials and post-market surveillance confirm that approved vaccines are safe and effective. The WHO's Global Vaccine Safety Initiative monitors adverse events worldwide. Vaccination has led to the eradication of smallpox and near-elimination of polio.",
+        "score": 4.2248,
+        "rank": 6,
+        "source": "Unknown",
+        "model": "bm25"
+      },
+      {
+        "doc_id": "FC-HEALTH-005",
+        "text": "The WHO has identified antimicrobial resistance as one of the top 10 global public health threats. Overuse and misuse of antibiotics in humans and agriculture accelerates resistance. At least 700,000 people die each year from drug-resistant infections. New antibiotic development has significantly slowed while resistance grows.",
+        "score": 3.7551,
+        "rank": 7,
+        "source": "Unknown",
+        "model": "bm25"
+      },
+      {
+        "doc_id": "FC-TECH-003",
+        "text": "The International Energy Agency (IEA) reports that renewable energy capacity has grown at record pace. Solar photovoltaic costs have declined by over 90% since 2010. Wind and solar are now the cheapest sources of new electricity generation in most countries. In 2023, renewable sources provided approximately 30% of global electricity.",
+        "score": 3.7551,
+        "rank": 8,
+        "source": "Unknown",
+        "model": "bm25"
+      },
+      {
+        "doc_id": "FC-ECON-001",
+        "text": "Central banks such as the Federal Reserve, European Central Bank, and Bank of Canada use monetary policy tools including interest rates and quantitative easing to manage inflation and economic stability. Their decisions are based on economic data and published with transparency. Conspiracy theories about central banks often misrepresent standard monetary policy mechanisms.",
+        "score": 3.6337,
+        "rank": 9,
+        "source": "Unknown",
+        "model": "bm25"
+      },
+      {
+        "doc_id": "FC-CANADA-001",
+        "text": "Canada's parliamentary democracy operates through the House of Commons (338 elected members), the Senate (105 appointed members), and the Governor General representing the Crown. Elections Canada is the independent, non-partisan agency responsible for conducting federal elections. The Canadian Charter of Rights and Freedoms protects fundamental democratic rights.",
+        "score": 2.4908,
+        "rank": 10,
+        "source": "Unknown",
+        "model": "bm25"
+      }
+    ],
+    "trec_metrics": {
+      "precision": 0.4,
+      "recall": 0.6666666666666666,
+      "map": 0.35000000000000003,
+      "ndcg": 0.46078909744902297,
+      "mrr": 0.5,
+      "tfidf_score": 0,
+      "evidence_snippets": [
+        {
+          "doc_id": "FC-POLITICS-001",
+          "text": "The United Nations General Assembly (UNGA) is the main deliberative, policymaking, and representative organ of the UN. It comprises all 193 Member States and provides a unique forum for multilateral discussion. The Assembly meets in regular session from September to December each year. Secretary-General António Guterres serves as the chief administrative officer.",
+          "score": 37.8496,
+          "rank": 1,
+          "source": "Unknown",
+          "model": "bm25"
+        },
+        {
+          "doc_id": "FC-CLIMATE-001",
+          "text": "Multiple studies published in peer-reviewed journals confirm that 97% of climate scientists agree that climate change is real and primarily caused by human activities. The Intergovernmental Panel on Climate Change (IPCC) has stated that human influence on the climate system is clear and growing. Evidence includes rising global temperatures, shrinking ice sheets, and rising sea levels.",
+          "score": 15.3437,
+          "rank": 2,
+          "source": "Unknown",
+          "model": "bm25"
+        },
+        {
+          "doc_id": "FC-ENV-002",
+          "text": "The United Nations Environment Programme estimates that 11 million metric tons of plastic enter the oceans annually. Microplastics have been found in marine organisms, drinking water, and human blood. International efforts including the UN Global Plastics Treaty aim to address plastic pollution through reduction, reuse, and improved waste management.",
+          "score": 13.3501,
+          "rank": 3,
+          "source": "Unknown",
+          "model": "bm25"
+        },
+        {
+          "doc_id": "FC-CLIMATE-003",
+          "text": "Research from the World Meteorological Organization (WMO) demonstrates that climate change is increasing the frequency and intensity of extreme weather events including hurricanes, heatwaves, floods, and droughts. Attribution science can now link specific events to human-caused climate change with high confidence.",
+          "score": 8.6644,
+          "rank": 4,
+          "source": "Unknown",
+          "model": "bm25"
+        },
+        {
+          "doc_id": "FC-ENV-001",
+          "text": "The IPBES Global Assessment reports that around 1 million animal and plant species are threatened with extinction. Current extinction rates are 100 to 1,000 times higher than natural background rates. Major drivers include habitat destruction, overexploitation, climate change, pollution, and invasive species. Protected areas cover approximately 17% of land but only 8% of ocean.",
+          "score": 6.3637,
+          "rank": 5,
+          "source": "Unknown",
+          "model": "bm25"
+        }
+      ],
+      "model": "bm25",
+      "search_time_ms": 64.1
+    },
     "metadonnees": {},
     "ner_entities": {
       "PER": [
@@ -422,13 +839,13 @@
       "overall_pct": "56%"
     },
     "similar_claims_uris": [
-      "https://syscred.uqam.ca/ontology#Report_20260508_162829_3",
-      "https://syscred.uqam.ca/ontology#Report_20260204_100557_15",
-      "https://syscred.uqam.ca/ontology#Report_20260203_110635_84"
+      "https://syscred.uqam.ca/ontology#Report_20260509_164815_3",
+      "https://syscred.uqam.ca/ontology#Report_20260508_163647_3",
+      "https://syscred.uqam.ca/ontology#Report_20260508_162829_3"
     ],
-    "ontology_uri": "https://syscred.uqam.ca/ontology#Report_20260508_163647_3",
+    "ontology_uri": "https://syscred.uqam.ca/ontology#Report_20260509_171321_3",
     "_test_name": "🟡 Texte Neutre (Factuel)",
     "_expected": "medium",
-    "_elapsed_ms": 547
+    "_elapsed_ms": 607
   }
 ]

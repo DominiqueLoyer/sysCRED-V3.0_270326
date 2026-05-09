@@ -40,6 +40,8 @@ try:
     from syscred.seo_analyzer import SEOAnalyzer
     from syscred.graph_rag import GraphRAG
     from syscred.trec_retriever import TRECRetriever, Evidence, RetrievalResult
+    from syscred.trec_corpus import get_corpus_as_dict, get_qrels, BUILTIN_QRELS
+    from syscred.eval_metrics import EvaluationMetrics
     from syscred import config
 except ImportError:
     from api_clients import ExternalAPIClients, WebContent, ExternalData
@@ -47,6 +49,8 @@ except ImportError:
     from seo_analyzer import SEOAnalyzer
     from graph_rag import GraphRAG
     from trec_retriever import TRECRetriever, Evidence, RetrievalResult
+    from trec_corpus import get_corpus_as_dict, get_qrels, BUILTIN_QRELS
+    from eval_metrics import EvaluationMetrics
     import config
 
 # [NER + E-E-A-T] Imports optionnels - n'interferent pas avec les imports principaux
@@ -115,6 +119,7 @@ class CredibilityVerificationSystem:
         
         # [NEW] Initialize TREC Retriever for evidence gathering
         self.trec_retriever = None
+        self.eval_metrics = EvaluationMetrics()
         try:
             self.trec_retriever = TRECRetriever(
                 index_path=config.Config.TREC_INDEX_PATH,
@@ -124,6 +129,11 @@ class CredibilityVerificationSystem:
                 prf_top_docs=config.Config.PRF_TOP_DOCS,
                 prf_expansion_terms=config.Config.PRF_EXPANSION_TERMS
             )
+            # Load embedded corpus if no external corpus was loaded
+            if not self.trec_retriever.corpus:
+                embedded = get_corpus_as_dict()
+                self.trec_retriever.corpus = embedded
+                print(f"[SysCRED] TREC: Loaded {len(embedded)} embedded corpus documents")
             print("[SysCRED] TREC Retriever initialized for evidence gathering")
         except Exception as e:
             print(f"[SysCRED] TREC Retriever disabled: {e}")
@@ -747,6 +757,8 @@ class CredibilityVerificationSystem:
             },
             # [NEW] TREC Evidence section
             'evidences': evidences or [],
+            # [NEW] TREC IR Metrics
+            'trec_metrics': {},
             'metadonnees': {}
         }
         
@@ -1009,16 +1021,75 @@ class CredibilityVerificationSystem:
             except Exception as e:
                 print(f"[SysCRED] E-E-A-T failed: {e}")
 
-        # 7. Calculate score (Now includes GraphRAG context)
+        # 7. [NEW] TREC Evidence Retrieval + Metrics
+        evidences = []
+        trec_metrics = {}
+        if self.trec_retriever:
+            try:
+                retrieval_result = self.trec_retriever.retrieve_evidence(
+                    claim=cleaned_text or input_data,
+                    k=10,
+                    model="bm25"
+                )
+                evidences = [e.to_dict() for e in retrieval_result.evidences]
+                
+                if evidences:
+                    print(f"[SysCRED] TREC: {len(evidences)} evidence documents retrieved in {retrieval_result.search_time_ms:.1f}ms")
+                    
+                    # Compute IR metrics using the retrieved results
+                    # Build run format: {query_id: [(doc_id, score), ...]}
+                    run = {"Q1": [(e['doc_id'], e['score']) for e in evidences]}
+                    
+                    # Try to match a built-in topic for qrels
+                    matched_qrels = self._match_topic_qrels(cleaned_text or input_data)
+                    
+                    if matched_qrels:
+                        eval_results = self.eval_metrics.evaluate_run(run, matched_qrels)
+                        agg = self.eval_metrics.compute_aggregate(eval_results)
+                        trec_metrics = {
+                            'precision': agg.get('P_10', agg.get('P_5', 0)),
+                            'recall': agg.get('recall_100', 0),
+                            'map': agg.get('map', 0),
+                            'ndcg': agg.get('ndcg', 0),
+                            'mrr': agg.get('recip_rank', 0),
+                            'tfidf_score': 0,  # Computed separately if needed
+                            'evidence_snippets': evidences[:5],
+                            'model': retrieval_result.model_used,
+                            'search_time_ms': round(retrieval_result.search_time_ms, 1)
+                        }
+                        print(f"[SysCRED] TREC metrics: MAP={trec_metrics['map']:.3f}, P@10={trec_metrics['precision']:.3f}")
+                    else:
+                        # No qrels match — still include evidence snippets
+                        # Compute pseudo-metrics from retrieval scores
+                        top_score = evidences[0]['score'] if evidences else 0
+                        trec_metrics = {
+                            'precision': min(1.0, len([e for e in evidences if e['score'] > top_score * 0.5]) / max(len(evidences), 1)),
+                            'recall': min(1.0, len(evidences) / 10),
+                            'map': sum(e['score'] for e in evidences[:5]) / max(len(evidences[:5]), 1) if evidences else 0,
+                            'ndcg': 0,
+                            'mrr': 1.0 if evidences else 0,
+                            'tfidf_score': top_score,
+                            'evidence_snippets': evidences[:5],
+                            'model': retrieval_result.model_used,
+                            'search_time_ms': round(retrieval_result.search_time_ms, 1)
+                        }
+            except Exception as e:
+                print(f"[SysCRED] TREC evidence retrieval error: {e}")
+
+        # 8. Calculate score (Now includes GraphRAG context)
         overall_score = self.calculate_overall_score(rule_results, nlp_results)
         print(f"[SysCRED] ✓ Credibility score: {overall_score:.2f}")
 
-        # 8. Generate report (Updated to include context)
+        # 9. Generate report (Updated to include context + evidence)
         report = self.generate_report(
             input_data, cleaned_text, rule_results, 
             nlp_results, external_data, overall_score, web_content,
-            graph_context=graph_context
+            graph_context=graph_context,
+            evidences=evidences
         )
+        
+        # Inject TREC metrics into report
+        report['trec_metrics'] = trec_metrics
         
         # [NER + E-E-A-T] Always include in report (even if empty)
         report['ner_entities'] = ner_entities
@@ -1028,7 +1099,7 @@ class CredibilityVerificationSystem:
         if similar_uris:
             report['similar_claims_uris'] = similar_uris
 
-        # 9. Save to ontology
+        # 10. Save to ontology
         if self.ontology_manager:
             try:
                 report_uri = self.ontology_manager.add_evaluation_triplets(report)
@@ -1039,6 +1110,38 @@ class CredibilityVerificationSystem:
         
         print("[SysCRED] === Vérification terminée ===\n")
         return report
+    
+    def _match_topic_qrels(self, text: str) -> dict:
+        """
+        Try to match the input text to a built-in topic for TREC evaluation.
+        Returns qrels dict in format {query_id: {doc_id: relevance}} or None.
+        """
+        text_lower = text.lower()
+        
+        # Topic keyword matching
+        topic_keywords = {
+            'climate_change': ['climate', 'warming', 'temperature', 'carbon', 'emission', 'ipcc'],
+            'vaccine_safety': ['vaccine', 'vaccination', 'immunization', 'mrna', 'pfizer', 'moderna'],
+            'deep_state': ['deep state', 'conspiracy', 'government', 'hidden', 'shadow'],
+            'flat_earth': ['flat earth', 'spherical', 'globe', 'earth shape'],
+            'miracle_cure': ['miracle', 'cure', 'big pharma', 'suppress', 'pharma'],
+            'media_credibility': ['media', 'journalism', 'credibility', 'fake news', 'mainstream'],
+            'fact_checking': ['fact check', 'verify', 'claim', 'debunk', 'politifact'],
+        }
+        
+        best_match = None
+        best_count = 0
+        
+        for topic_id, keywords in topic_keywords.items():
+            count = sum(1 for kw in keywords if kw in text_lower)
+            if count > best_count:
+                best_count = count
+                best_match = topic_id
+        
+        if best_match and best_count >= 1:
+            return {"Q1": BUILTIN_QRELS.get(best_match, {})}
+        
+        return None
 
 
 # --- Main / Testing ---

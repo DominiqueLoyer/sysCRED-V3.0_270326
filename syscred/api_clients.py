@@ -303,13 +303,13 @@ class ExternalAPIClients:
                 success=False, error=str(e)
             )
     
-    def google_fact_check(self, query: str, language: str = "fr") -> List[FactCheckResult]:
+    def google_fact_check(self, query: str, language: str = None) -> List[FactCheckResult]:
         """
         Query Google Fact Check Tools API.
         
         Args:
             query: The claim or text to check
-            language: Language code (default: French)
+            language: Language code (auto-detected if None)
             
         Returns:
             List of FactCheckResult objects
@@ -320,13 +320,19 @@ class ExternalAPIClients:
             print("[Info] Google Fact Check API key not configured. Using simulation.")
             return self._simulate_fact_check(query)
         
+        # Auto-detect language if not specified
+        if language is None:
+            language = self._detect_language(query)
+        
         try:
             api_url = "https://factchecktools.googleapis.com/v1alpha1/claims:search"
             params = {
                 'key': self.google_api_key,
                 'query': query[:200],  # API has character limit
-                # 'languageCode': language  # Removed to allow all languages (e.g. English queries)
             }
+            # Only add languageCode when a specific language is detected
+            if language:
+                params['languageCode'] = language
             
             response = self.session.get(api_url, params=params, timeout=10)
             response.raise_for_status()
@@ -352,6 +358,47 @@ class ExternalAPIClients:
         except Exception as e:
             print(f"[Warning] Google Fact Check API error: {e}")
             return self._simulate_fact_check(query)
+    
+    @staticmethod
+    def _detect_language(text: str) -> str:
+        """
+        Simple heuristic language detection.
+        Returns 'fr' for French, 'en' for English, or '' for auto.
+        """
+        text_lower = text.lower()
+        
+        # French-specific words and patterns
+        french_markers = [
+            # Articles & prepositions
+            ' le ', ' la ', ' les ', ' des ', ' du ', ' un ', ' une ',
+            ' de ', ' en ', ' au ', ' aux ', ' dans ', ' sur ', ' avec ',
+            ' pour ', ' par ', ' est ', ' sont ', ' été ', ' cette ',
+            # Common French words
+            ' selon ', ' aussi ', ' mais ', ' comme ', ' plus ',
+            ' entre ', ' après ', ' avant ', ' tous ', ' tout ',
+            ' être ', ' avoir ', ' fait ', ' très ', ' même ',
+            # French question/news words
+            "l'", "d'", "n'", "qu'", "s'", "c'est", "j'ai",
+        ]
+        
+        # English-specific words and patterns
+        english_markers = [
+            ' the ', ' is ', ' are ', ' was ', ' were ', ' have ', ' has ',
+            ' been ', ' being ', ' this ', ' that ', ' with ', ' from ',
+            ' they ', ' their ', ' which ', ' about ', ' would ', ' could ',
+            ' should ', ' according ', ' however ', ' although ',
+        ]
+        
+        french_count = sum(1 for m in french_markers if m in text_lower)
+        english_count = sum(1 for m in english_markers if m in text_lower)
+        
+        if french_count > english_count and french_count >= 2:
+            return 'fr'
+        elif english_count > french_count and english_count >= 2:
+            return 'en'
+        
+        # Default: let Google auto-detect
+        return ''
     
     def _simulate_fact_check(self, query: str) -> List[FactCheckResult]:
         """Fallback simulation when API is not available."""

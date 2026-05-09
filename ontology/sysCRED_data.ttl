@@ -652,41 +652,41 @@ cred1:Report_20260312_173435_3 a cred1:RapportEvaluation ;
     cred1:isReportOf cred1:Request_20260312_173435_3 ;
     cred1:reportSummary "L'analyse suggère une crédibilité FAIBLE à MOYENNE. Réputation source : N/A (User Input). 2 vérification(s) de faits trouvée(s)."^^xsd:string .
 
-cred1:Report_20260508_163645_1 a cred1:RapportEvaluation ;
-    rdfs:seeAlso cred1:Report_20260508_161244_2,
-        cred1:Report_20260508_162828_1,
-        cred1:Report_20260508_162829_3 ;
+cred1:Report_20260509_171320_1 a cred1:RapportEvaluation ;
+    rdfs:seeAlso cred1:Report_20260508_163647_3,
+        cred1:Report_20260509_164813_1,
+        cred1:Report_20260509_164815_3 ;
     cred1:assignsCredibilityLevel cred1:Niveau_Moyen ;
-    cred1:completionTimestamp "2026-05-08T16:36:45.938630"^^xsd:dateTime ;
+    cred1:completionTimestamp "2026-05-09T17:13:20.702300"^^xsd:dateTime ;
     cred1:credibilityScoreValue "0.54"^^xsd:float ;
-    cred1:includesNLPResult cred1:NLPResult_20260508_163645_1 ;
-    cred1:includesSourceAnalysis cred1:SourceAnalysis_20260508_163645_1 ;
-    cred1:isReportOf cred1:Request_20260508_163645_1 ;
+    cred1:includesNLPResult cred1:NLPResult_20260509_171320_1 ;
+    cred1:includesSourceAnalysis cred1:SourceAnalysis_20260509_171320_1 ;
+    cred1:isReportOf cred1:Request_20260509_171320_1 ;
     cred1:reportSummary "L'analyse suggère une crédibilité MOYENNE. Réputation source : N/A (User Input)."^^xsd:string .
 
-cred1:Report_20260508_163646_2 a cred1:RapportEvaluation ;
-    rdfs:seeAlso cred1:Report_20260508_161243_1,
-        cred1:Report_20260508_162828_2,
-        cred1:Report_20260508_162829_3 ;
+cred1:Report_20260509_171321_2 a cred1:RapportEvaluation ;
+    rdfs:seeAlso cred1:Report_20260508_163647_3,
+        cred1:Report_20260509_164814_2,
+        cred1:Report_20260509_164815_3 ;
     cred1:assignsCredibilityLevel cred1:Niveau_Bas ;
-    cred1:basedOnEvidence cred1:Evidence_20260508_163646_2_0 ;
-    cred1:completionTimestamp "2026-05-08T16:36:46.502451"^^xsd:dateTime ;
+    cred1:basedOnEvidence cred1:Evidence_20260509_171321_2_0 ;
+    cred1:completionTimestamp "2026-05-09T17:13:21.374662"^^xsd:dateTime ;
     cred1:credibilityScoreValue "0.33"^^xsd:float ;
-    cred1:includesNLPResult cred1:NLPResult_20260508_163646_2 ;
-    cred1:includesSourceAnalysis cred1:SourceAnalysis_20260508_163646_2 ;
-    cred1:isReportOf cred1:Request_20260508_163646_2 ;
+    cred1:includesNLPResult cred1:NLPResult_20260509_171321_2 ;
+    cred1:includesSourceAnalysis cred1:SourceAnalysis_20260509_171321_2 ;
+    cred1:isReportOf cred1:Request_20260509_171321_2 ;
     cred1:reportSummary "L'analyse suggère une crédibilité FAIBLE à MOYENNE. Réputation source : N/A (User Input). 1 vérification(s) de faits trouvée(s)."^^xsd:string .
 
-cred1:Report_20260508_163647_3 a cred1:RapportEvaluation ;
-    rdfs:seeAlso cred1:Report_20260203_110635_84,
-        cred1:Report_20260204_100557_15,
-        cred1:Report_20260508_162829_3 ;
+cred1:Report_20260509_171321_3 a cred1:RapportEvaluation ;
+    rdfs:seeAlso cred1:Report_20260508_162829_3,
+        cred1:Report_20260508_163647_3,
+        cred1:Report_20260509_164815_3 ;
     cred1:assignsCredibilityLevel cred1:Niveau_Moyen ;
-    cred1:completionTimestamp "2026-05-08T16:36:47.039053"^^xsd:dateTime ;
+    cred1:completionTimestamp "2026-05-09T17:13:21.980782"^^xsd:dateTime ;
     cred1:credibilityScoreValue "0.49"^^xsd:float ;
-    cred1:includesNLPResult cred1:NLPResult_20260508_163647_3 ;
-    cred1:includesSourceAnalysis cred1:SourceAnalysis_20260508_163647_3 ;
-    cred1:isReportOf cred1:Request_20260508_163647_3 ;
+    cred1:includesNLPResult cred1:NLPResult_20260509_171321_3 ;
+    cred1:includesSourceAnalysis cred1:SourceAnalysis_20260509_171321_3 ;
+    cred1:isReportOf cred1:Request_20260509_171321_3 ;
     cred1:reportSummary "L'analyse suggère une crédibilité MOYENNE. Réputation source : N/A (User Input)."^^xsd:string .
 
 cred1:Evidence_20260129_173754_1_0 a cred1:Evidence,
@@ -1164,6 +1164,16 @@ cred1:Evidence_20260508_162828_2_0 a cred1:PreuveFactuelle ;
     cred1:evidenceVerdict "Needs Verification"^^xsd:string .
 
 cred1:Evidence_20260508_163646_2_0 a cred1:PreuveFactuelle ;
+    cred1:evidenceClaim "Text contains potential misinformation marker: 'conspiracy'"^^xsd:string ;
+    cred1:evidenceSource "SysCRED Heuristic"^^xsd:string ;
+    cred1:evidenceVerdict "Needs Verification"^^xsd:string .
+
+cred1:Evidence_20260509_164814_2_0 a cred1:PreuveFactuelle ;
+    cred1:evidenceClaim "Text contains potential misinformation marker: 'conspiracy'"^^xsd:string ;
+    cred1:evidenceSource "SysCRED Heuristic"^^xsd:string ;
+    cred1:evidenceVerdict "Needs Verification"^^xsd:string .
+
+cred1:Evidence_20260509_171321_2_0 a cred1:PreuveFactuelle ;
     cred1:evidenceClaim "Text contains potential misinformation marker: 'conspiracy'"^^xsd:string ;
     cred1:evidenceSource "SysCRED Heuristic"^^xsd:string ;
     cred1:evidenceVerdict "Needs Verification"^^xsd:string .
@@ -1957,6 +1967,30 @@ cred1:Info_20260508_163647_3 a cred1:InformationMoyenneCredibilite,
         cred1:InformationSoumise ;
     cred1:informationContent "The United Nations General Assembly met in New York on January 15, 2024 to discuss climate policy. Representatives from 193 member states attended the session. Secretary-General António Guterres delivered the opening remarks."^^xsd:string .
 
+cred1:Info_20260509_164813_1 a cred1:InformationMoyenneCredibilite,
+        cred1:InformationSoumise ;
+    cred1:informationContent "According to a peer-reviewed study published in Nature, climate change is primarily caused by human activities. The research, led by Dr. Smith at MIT, analyzed 40 years of verified data from NASA and NOAA. The Intergovernmental Panel on Climate Change confirmed these findings in their 2023 report."^^xsd:string .
+
+cred1:Info_20260509_164814_2 a cred1:InformationFaibleCredibilite,
+        cred1:InformationSoumise ;
+    cred1:informationContent "Shocking conspiracy revealed! The deep state doesn't want you to know about this miracle cure that big pharma has been hiding. Wake up sheeple! The mainstream media lies about everything. This is the censored truth they want to suppress."^^xsd:string .
+
+cred1:Info_20260509_164815_3 a cred1:InformationMoyenneCredibilite,
+        cred1:InformationSoumise ;
+    cred1:informationContent "The United Nations General Assembly met in New York on January 15, 2024 to discuss climate policy. Representatives from 193 member states attended the session. Secretary-General António Guterres delivered the opening remarks."^^xsd:string .
+
+cred1:Info_20260509_171320_1 a cred1:InformationMoyenneCredibilite,
+        cred1:InformationSoumise ;
+    cred1:informationContent "According to a peer-reviewed study published in Nature, climate change is primarily caused by human activities. The research, led by Dr. Smith at MIT, analyzed 40 years of verified data from NASA and NOAA. The Intergovernmental Panel on Climate Change confirmed these findings in their 2023 report."^^xsd:string .
+
+cred1:Info_20260509_171321_2 a cred1:InformationFaibleCredibilite,
+        cred1:InformationSoumise ;
+    cred1:informationContent "Shocking conspiracy revealed! The deep state doesn't want you to know about this miracle cure that big pharma has been hiding. Wake up sheeple! The mainstream media lies about everything. This is the censored truth they want to suppress."^^xsd:string .
+
+cred1:Info_20260509_171321_3 a cred1:InformationMoyenneCredibilite,
+        cred1:InformationSoumise ;
+    cred1:informationContent "The United Nations General Assembly met in New York on January 15, 2024 to discuss climate policy. Representatives from 193 member states attended the session. Secretary-General António Guterres delivered the opening remarks."^^xsd:string .
+
 cred1:NLPResult_20260128_084225_1 a cred1:ResultatNLP ;
     cred1:coherenceScore "1.0"^^xsd:float .
 
@@ -2544,6 +2578,24 @@ cred1:NLPResult_20260508_163646_2 a cred1:ResultatNLP ;
 cred1:NLPResult_20260508_163647_3 a cred1:ResultatNLP ;
     cred1:coherenceScore "0.8"^^xsd:float .
 
+cred1:NLPResult_20260509_164813_1 a cred1:ResultatNLP ;
+    cred1:coherenceScore "0.8"^^xsd:float .
+
+cred1:NLPResult_20260509_164814_2 a cred1:ResultatNLP ;
+    cred1:coherenceScore "0.8"^^xsd:float .
+
+cred1:NLPResult_20260509_164815_3 a cred1:ResultatNLP ;
+    cred1:coherenceScore "0.8"^^xsd:float .
+
+cred1:NLPResult_20260509_171320_1 a cred1:ResultatNLP ;
+    cred1:coherenceScore "0.8"^^xsd:float .
+
+cred1:NLPResult_20260509_171321_2 a cred1:ResultatNLP ;
+    cred1:coherenceScore "0.8"^^xsd:float .
+
+cred1:NLPResult_20260509_171321_3 a cred1:ResultatNLP ;
+    cred1:coherenceScore "0.8"^^xsd:float .
+
 cred1:Report_20260203_110508_1 a cred1:RapportEvaluation ;
     cred1:assignsCredibilityLevel cred1:Niveau_Moyen ;
     cred1:completionTimestamp "2026-02-03T11:05:08.858969"^^xsd:dateTime ;
@@ -2937,6 +2989,56 @@ cred1:Report_20260508_162828_2 a cred1:RapportEvaluation ;
     cred1:includesNLPResult cred1:NLPResult_20260508_162828_2 ;
     cred1:includesSourceAnalysis cred1:SourceAnalysis_20260508_162828_2 ;
     cred1:isReportOf cred1:Request_20260508_162828_2 ;
+    cred1:reportSummary "L'analyse suggère une crédibilité FAIBLE à MOYENNE. Réputation source : N/A (User Input). 1 vérification(s) de faits trouvée(s)."^^xsd:string .
+
+cred1:Report_20260508_163645_1 a cred1:RapportEvaluation ;
+    rdfs:seeAlso cred1:Report_20260508_161244_2,
+        cred1:Report_20260508_162828_1,
+        cred1:Report_20260508_162829_3 ;
+    cred1:assignsCredibilityLevel cred1:Niveau_Moyen ;
+    cred1:completionTimestamp "2026-05-08T16:36:45.938630"^^xsd:dateTime ;
+    cred1:credibilityScoreValue "0.54"^^xsd:float ;
+    cred1:includesNLPResult cred1:NLPResult_20260508_163645_1 ;
+    cred1:includesSourceAnalysis cred1:SourceAnalysis_20260508_163645_1 ;
+    cred1:isReportOf cred1:Request_20260508_163645_1 ;
+    cred1:reportSummary "L'analyse suggère une crédibilité MOYENNE. Réputation source : N/A (User Input)."^^xsd:string .
+
+cred1:Report_20260508_163646_2 a cred1:RapportEvaluation ;
+    rdfs:seeAlso cred1:Report_20260508_161243_1,
+        cred1:Report_20260508_162828_2,
+        cred1:Report_20260508_162829_3 ;
+    cred1:assignsCredibilityLevel cred1:Niveau_Bas ;
+    cred1:basedOnEvidence cred1:Evidence_20260508_163646_2_0 ;
+    cred1:completionTimestamp "2026-05-08T16:36:46.502451"^^xsd:dateTime ;
+    cred1:credibilityScoreValue "0.33"^^xsd:float ;
+    cred1:includesNLPResult cred1:NLPResult_20260508_163646_2 ;
+    cred1:includesSourceAnalysis cred1:SourceAnalysis_20260508_163646_2 ;
+    cred1:isReportOf cred1:Request_20260508_163646_2 ;
+    cred1:reportSummary "L'analyse suggère une crédibilité FAIBLE à MOYENNE. Réputation source : N/A (User Input). 1 vérification(s) de faits trouvée(s)."^^xsd:string .
+
+cred1:Report_20260509_164813_1 a cred1:RapportEvaluation ;
+    rdfs:seeAlso cred1:Report_20260508_162829_3,
+        cred1:Report_20260508_163645_1,
+        cred1:Report_20260508_163647_3 ;
+    cred1:assignsCredibilityLevel cred1:Niveau_Moyen ;
+    cred1:completionTimestamp "2026-05-09T16:48:13.258039"^^xsd:dateTime ;
+    cred1:credibilityScoreValue "0.54"^^xsd:float ;
+    cred1:includesNLPResult cred1:NLPResult_20260509_164813_1 ;
+    cred1:includesSourceAnalysis cred1:SourceAnalysis_20260509_164813_1 ;
+    cred1:isReportOf cred1:Request_20260509_164813_1 ;
+    cred1:reportSummary "L'analyse suggère une crédibilité MOYENNE. Réputation source : N/A (User Input)."^^xsd:string .
+
+cred1:Report_20260509_164814_2 a cred1:RapportEvaluation ;
+    rdfs:seeAlso cred1:Report_20260508_162829_3,
+        cred1:Report_20260508_163646_2,
+        cred1:Report_20260508_163647_3 ;
+    cred1:assignsCredibilityLevel cred1:Niveau_Bas ;
+    cred1:basedOnEvidence cred1:Evidence_20260509_164814_2_0 ;
+    cred1:completionTimestamp "2026-05-09T16:48:14.528886"^^xsd:dateTime ;
+    cred1:credibilityScoreValue "0.33"^^xsd:float ;
+    cred1:includesNLPResult cred1:NLPResult_20260509_164814_2 ;
+    cred1:includesSourceAnalysis cred1:SourceAnalysis_20260509_164814_2 ;
+    cred1:isReportOf cred1:Request_20260509_164814_2 ;
     cred1:reportSummary "L'analyse suggère une crédibilité FAIBLE à MOYENNE. Réputation source : N/A (User Input). 1 vérification(s) de faits trouvée(s)."^^xsd:string .
 
 cred1:Request_20260128_084225_1 a cred1:RequeteEvaluation ;
@@ -3904,6 +4006,36 @@ cred1:Request_20260508_163647_3 a cred1:RequeteEvaluation ;
     cred1:requestStatus "Completed"^^xsd:string ;
     cred1:submissionTimestamp "2026-05-08T16:36:47.039053"^^xsd:dateTime .
 
+cred1:Request_20260509_164813_1 a cred1:RequeteEvaluation ;
+    cred1:concernsInformation cred1:Info_20260509_164813_1 ;
+    cred1:requestStatus "Completed"^^xsd:string ;
+    cred1:submissionTimestamp "2026-05-09T16:48:13.258039"^^xsd:dateTime .
+
+cred1:Request_20260509_164814_2 a cred1:RequeteEvaluation ;
+    cred1:concernsInformation cred1:Info_20260509_164814_2 ;
+    cred1:requestStatus "Completed"^^xsd:string ;
+    cred1:submissionTimestamp "2026-05-09T16:48:14.528886"^^xsd:dateTime .
+
+cred1:Request_20260509_164815_3 a cred1:RequeteEvaluation ;
+    cred1:concernsInformation cred1:Info_20260509_164815_3 ;
+    cred1:requestStatus "Completed"^^xsd:string ;
+    cred1:submissionTimestamp "2026-05-09T16:48:15.760365"^^xsd:dateTime .
+
+cred1:Request_20260509_171320_1 a cred1:RequeteEvaluation ;
+    cred1:concernsInformation cred1:Info_20260509_171320_1 ;
+    cred1:requestStatus "Completed"^^xsd:string ;
+    cred1:submissionTimestamp "2026-05-09T17:13:20.702300"^^xsd:dateTime .
+
+cred1:Request_20260509_171321_2 a cred1:RequeteEvaluation ;
+    cred1:concernsInformation cred1:Info_20260509_171321_2 ;
+    cred1:requestStatus "Completed"^^xsd:string ;
+    cred1:submissionTimestamp "2026-05-09T17:13:21.374662"^^xsd:dateTime .
+
+cred1:Request_20260509_171321_3 a cred1:RequeteEvaluation ;
+    cred1:concernsInformation cred1:Info_20260509_171321_3 ;
+    cred1:requestStatus "Completed"^^xsd:string ;
+    cred1:submissionTimestamp "2026-05-09T17:13:21.980782"^^xsd:dateTime .
+
 cred1:SourceAnalysis_20260128_084225_1 a cred1:InfoSourceAnalyse ;
     cred1:sourceAnalyzedReputation "Unknown"^^xsd:string .
 
@@ -4481,6 +4613,24 @@ cred1:SourceAnalysis_20260508_163646_2 a cred1:InfoSourceAnalyse ;
     cred1:sourceAnalyzedReputation "N/A (User Input)"^^xsd:string .
 
 cred1:SourceAnalysis_20260508_163647_3 a cred1:InfoSourceAnalyse ;
+    cred1:sourceAnalyzedReputation "N/A (User Input)"^^xsd:string .
+
+cred1:SourceAnalysis_20260509_164813_1 a cred1:InfoSourceAnalyse ;
+    cred1:sourceAnalyzedReputation "N/A (User Input)"^^xsd:string .
+
+cred1:SourceAnalysis_20260509_164814_2 a cred1:InfoSourceAnalyse ;
+    cred1:sourceAnalyzedReputation "N/A (User Input)"^^xsd:string .
+
+cred1:SourceAnalysis_20260509_164815_3 a cred1:InfoSourceAnalyse ;
+    cred1:sourceAnalyzedReputation "N/A (User Input)"^^xsd:string .
+
+cred1:SourceAnalysis_20260509_171320_1 a cred1:InfoSourceAnalyse ;
+    cred1:sourceAnalyzedReputation "N/A (User Input)"^^xsd:string .
+
+cred1:SourceAnalysis_20260509_171321_2 a cred1:InfoSourceAnalyse ;
+    cred1:sourceAnalyzedReputation "N/A (User Input)"^^xsd:string .
+
+cred1:SourceAnalysis_20260509_171321_3 a cred1:InfoSourceAnalyse ;
     cred1:sourceAnalyzedReputation "N/A (User Input)"^^xsd:string .
 
 cred1:Report_20260130_142430_1 a cred1:RapportEvaluation ;
@@ -5254,16 +5404,16 @@ cred1:Report_20260312_171458_2 a cred1:RapportEvaluation ;
     cred1:isReportOf cred1:Request_20260312_171458_2 ;
     cred1:reportSummary "L'analyse suggère une crédibilité MOYENNE à ÉLEVÉE. Réputation source : High."^^xsd:string .
 
-cred1:Report_20260508_162829_3 a cred1:RapportEvaluation ;
-    rdfs:seeAlso cred1:Report_20260203_110602_56,
-        cred1:Report_20260203_110635_84,
-        cred1:Report_20260204_100557_15 ;
+cred1:Report_20260509_164815_3 a cred1:RapportEvaluation ;
+    rdfs:seeAlso cred1:Report_20260204_100557_15,
+        cred1:Report_20260508_162829_3,
+        cred1:Report_20260508_163647_3 ;
     cred1:assignsCredibilityLevel cred1:Niveau_Moyen ;
-    cred1:completionTimestamp "2026-05-08T16:28:29.441318"^^xsd:dateTime ;
+    cred1:completionTimestamp "2026-05-09T16:48:15.760365"^^xsd:dateTime ;
     cred1:credibilityScoreValue "0.49"^^xsd:float ;
-    cred1:includesNLPResult cred1:NLPResult_20260508_162829_3 ;
-    cred1:includesSourceAnalysis cred1:SourceAnalysis_20260508_162829_3 ;
-    cred1:isReportOf cred1:Request_20260508_162829_3 ;
+    cred1:includesNLPResult cred1:NLPResult_20260509_164815_3 ;
+    cred1:includesSourceAnalysis cred1:SourceAnalysis_20260509_164815_3 ;
+    cred1:isReportOf cred1:Request_20260509_164815_3 ;
     cred1:reportSummary "L'analyse suggère une crédibilité MOYENNE. Réputation source : N/A (User Input)."^^xsd:string .
 
 cred1:Report_20260203_110533_27 a cred1:RapportEvaluation ;
@@ -5373,18 +5523,6 @@ cred1:Report_20260204_100550_9 a cred1:RapportEvaluation ;
     cred1:includesNLPResult cred1:NLPResult_20260204_100550_9 ;
     cred1:includesSourceAnalysis cred1:SourceAnalysis_20260204_100550_9 ;
     cred1:isReportOf cred1:Request_20260204_100550_9 ;
-    cred1:reportSummary "L'analyse suggère une crédibilité MOYENNE. Réputation source : N/A (User Input)."^^xsd:string .
-
-cred1:Report_20260204_100557_15 a cred1:RapportEvaluation ;
-    rdfs:seeAlso cred1:Report_20260204_100507_14,
-        cred1:Report_20260204_100510_16,
-        cred1:Report_20260204_100513_18 ;
-    cred1:assignsCredibilityLevel cred1:Niveau_Moyen ;
-    cred1:completionTimestamp "2026-02-04T10:05:57.973596"^^xsd:dateTime ;
-    cred1:credibilityScoreValue "0.53"^^xsd:float ;
-    cred1:includesNLPResult cred1:NLPResult_20260204_100557_15 ;
-    cred1:includesSourceAnalysis cred1:SourceAnalysis_20260204_100557_15 ;
-    cred1:isReportOf cred1:Request_20260204_100557_15 ;
     cred1:reportSummary "L'analyse suggère une crédibilité MOYENNE. Réputation source : N/A (User Input)."^^xsd:string .
 
 cred1:Report_20260311_184421_1 a cred1:RapportEvaluation ;
@@ -5511,6 +5649,18 @@ cred1:Report_20260204_100510_16 a cred1:RapportEvaluation ;
     cred1:isReportOf cred1:Request_20260204_100510_16 ;
     cred1:reportSummary "L'analyse suggère une crédibilité MOYENNE. Réputation source : N/A (User Input)."^^xsd:string .
 
+cred1:Report_20260204_100557_15 a cred1:RapportEvaluation ;
+    rdfs:seeAlso cred1:Report_20260204_100507_14,
+        cred1:Report_20260204_100510_16,
+        cred1:Report_20260204_100513_18 ;
+    cred1:assignsCredibilityLevel cred1:Niveau_Moyen ;
+    cred1:completionTimestamp "2026-02-04T10:05:57.973596"^^xsd:dateTime ;
+    cred1:credibilityScoreValue "0.53"^^xsd:float ;
+    cred1:includesNLPResult cred1:NLPResult_20260204_100557_15 ;
+    cred1:includesSourceAnalysis cred1:SourceAnalysis_20260204_100557_15 ;
+    cred1:isReportOf cred1:Request_20260204_100557_15 ;
+    cred1:reportSummary "L'analyse suggère une crédibilité MOYENNE. Réputation source : N/A (User Input)."^^xsd:string .
+
 cred1:Report_20260203_110524_18 a cred1:RapportEvaluation ;
     rdfs:seeAlso cred1:Report_20260203_110521_15 ;
     cred1:assignsCredibilityLevel cred1:Niveau_Moyen ;
@@ -5519,6 +5669,30 @@ cred1:Report_20260203_110524_18 a cred1:RapportEvaluation ;
     cred1:includesNLPResult cred1:NLPResult_20260203_110524_18 ;
     cred1:includesSourceAnalysis cred1:SourceAnalysis_20260203_110524_18 ;
     cred1:isReportOf cred1:Request_20260203_110524_18 ;
+    cred1:reportSummary "L'analyse suggère une crédibilité MOYENNE. Réputation source : N/A (User Input)."^^xsd:string .
+
+cred1:Report_20260508_163647_3 a cred1:RapportEvaluation ;
+    rdfs:seeAlso cred1:Report_20260203_110635_84,
+        cred1:Report_20260204_100557_15,
+        cred1:Report_20260508_162829_3 ;
+    cred1:assignsCredibilityLevel cred1:Niveau_Moyen ;
+    cred1:completionTimestamp "2026-05-08T16:36:47.039053"^^xsd:dateTime ;
+    cred1:credibilityScoreValue "0.49"^^xsd:float ;
+    cred1:includesNLPResult cred1:NLPResult_20260508_163647_3 ;
+    cred1:includesSourceAnalysis cred1:SourceAnalysis_20260508_163647_3 ;
+    cred1:isReportOf cred1:Request_20260508_163647_3 ;
+    cred1:reportSummary "L'analyse suggère une crédibilité MOYENNE. Réputation source : N/A (User Input)."^^xsd:string .
+
+cred1:Report_20260508_162829_3 a cred1:RapportEvaluation ;
+    rdfs:seeAlso cred1:Report_20260203_110602_56,
+        cred1:Report_20260203_110635_84,
+        cred1:Report_20260204_100557_15 ;
+    cred1:assignsCredibilityLevel cred1:Niveau_Moyen ;
+    cred1:completionTimestamp "2026-05-08T16:28:29.441318"^^xsd:dateTime ;
+    cred1:credibilityScoreValue "0.49"^^xsd:float ;
+    cred1:includesNLPResult cred1:NLPResult_20260508_162829_3 ;
+    cred1:includesSourceAnalysis cred1:SourceAnalysis_20260508_162829_3 ;
+    cred1:isReportOf cred1:Request_20260508_162829_3 ;
     cred1:reportSummary "L'analyse suggère une crédibilité MOYENNE. Réputation source : N/A (User Input)."^^xsd:string .
 
 cred1:Report_20260203_110511_4 a cred1:RapportEvaluation ;
