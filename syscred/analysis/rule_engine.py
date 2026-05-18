@@ -75,6 +75,7 @@ class RuleEngine:
             text: Preprocessed text
             external_data: ExternalData (api_clients) or ExternalDataView
         """
+        # Convert to lightweight view if needed
         if not isinstance(external_data, ExternalDataView):
             ed = ExternalDataView.from_external_data(external_data)
         else:
@@ -87,6 +88,7 @@ class RuleEngine:
             'fact_checking': []
         }
 
+        # 1. Linguistic markers
         text_lower = text.lower()
         results['linguistic_markers']['sensationalism'] = sum(
             1 for w in self.SENSATIONAL_WORDS if w in text_lower)
@@ -95,17 +97,20 @@ class RuleEngine:
         results['linguistic_markers']['doubt'] = sum(
             1 for w in self.DOUBT_WORDS if w in text_lower)
 
+        # 2. Source analysis
         results['source_analysis']['reputation'] = ed.source_reputation
         results['source_analysis']['domain_age_days'] = ed.domain_age_days
         results['source_analysis']['registrar'] = ed.domain_info_registrar
         results['source_analysis']['domain'] = ed.domain_info_domain
 
+        # 3. Timeliness
         if ed.domain_age_days is not None:
             if ed.domain_age_days < 180:
                 results['timeliness_flags'].append('Source domain is relatively new (<6 months)')
             elif ed.domain_age_days < 365:
                 results['timeliness_flags'].append('Source domain is less than 1 year old')
 
+        # 4. Fact checking
         for fc in ed.fact_checks:
             results['fact_checking'].append(fc)
 

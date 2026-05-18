@@ -19,9 +19,9 @@ class ReportGenerator:
     @staticmethod
     def _get_credibility_level(score: float) -> str:
         if score >= 0.75:
-            return "\u00c9lev\u00e9e"
+            return "Élevée"
         elif score >= 0.55:
-            return "Moyenne-\u00c9lev\u00e9e"
+            return "Moyenne-Élevée"
         elif score >= 0.45:
             return "Moyenne"
         elif score >= 0.25:
@@ -76,27 +76,29 @@ class ReportGenerator:
             else:
                 report['metadonnees']['warning'] = f"Content scrape failed: {web_content.error}"
 
+        # Build summary
         parts = []
         if web_content and not web_content.success:
-            parts.append(f"\u26a0\ufe0f ATTENTION: Impossible de lire la page ({web_content.error}).")
+            parts.append(f"⚠️ ATTENTION: Impossible de lire la page ({web_content.error}).")
         if overall_score > 0.75:
-            parts.append("L'analyse sugg\u00e8re une cr\u00e9dibilit\u00e9 \u00c9LEV\u00c9E.")
+            parts.append("L'analyse suggère une crédibilité ÉLEVÉE.")
         elif overall_score > 0.55:
-            parts.append("L'analyse sugg\u00e8re une cr\u00e9dibilit\u00e9 MOYENNE \u00e0 \u00c9LEV\u00c9E.")
+            parts.append("L'analyse suggère une crédibilité MOYENNE à ÉLEVÉE.")
         elif overall_score > 0.45:
-            parts.append("L'analyse sugg\u00e8re une cr\u00e9dibilit\u00e9 MOYENNE.")
+            parts.append("L'analyse suggère une crédibilité MOYENNE.")
         elif overall_score > 0.25:
-            parts.append("L'analyse sugg\u00e8re une cr\u00e9dibilit\u00e9 FAIBLE \u00e0 MOYENNE.")
+            parts.append("L'analyse suggère une crédibilité FAIBLE à MOYENNE.")
         else:
-            parts.append("L'analyse sugg\u00e8re une cr\u00e9dibilit\u00e9 FAIBLE.")
+            parts.append("L'analyse suggère une crédibilité FAIBLE.")
         if external_data.source_reputation != 'Unknown':
-            parts.append(f"R\u00e9putation source : {external_data.source_reputation}.")
+            parts.append(f"Réputation source : {external_data.source_reputation}.")
         if external_data.domain_age_days:
-            parts.append(f"\u00c2ge du domaine : {external_data.domain_age_days/365:.1f} ans.")
+            parts.append(f"Âge du domaine : {external_data.domain_age_days/365:.1f} ans.")
         if external_data.fact_checks:
-            parts.append(f"{len(external_data.fact_checks)} v\u00e9rification(s) trouv\u00e9e(s).")
+            parts.append(f"{len(external_data.fact_checks)} vérification(s) trouvée(s).")
         report['resumeAnalyse'] = " ".join(parts)
 
+        # Sources
         if is_url:
             report['sourcesUtilisees'].append({'type': 'Primary URL', 'url': input_data})
         report['sourcesUtilisees'].append({

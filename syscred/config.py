@@ -21,7 +21,11 @@ Usage:
 import os
 from pathlib import Path
 from typing import Dict, Optional
-from dotenv import load_dotenv
+try:
+    from dotenv import load_dotenv
+    HAS_DOTENV = True
+except ImportError:
+    HAS_DOTENV = False
 
 # Charger les variables depuis .env (Project Root)
 # Path: .../systemFactChecking/syscred/config.py
@@ -36,9 +40,12 @@ if not env_path.exists():
         if alt.exists():
             env_path = alt
             break
-    
-load_dotenv(dotenv_path=env_path)
-print(f"[Config] Loading .env from {env_path}")
+
+if HAS_DOTENV:
+    load_dotenv(dotenv_path=env_path)
+    print(f"[Config] Loading .env from {env_path}")
+else:
+    print("[Config] python-dotenv not installed, reading from os.environ only")
 print(f"[Config] SYSCRED_GOOGLE_API_KEY loaded: {'Yes' if os.environ.get('SYSCRED_GOOGLE_API_KEY') else 'No'}")
 
 
