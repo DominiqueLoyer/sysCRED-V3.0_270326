@@ -165,6 +165,128 @@ def initialize_system():
         traceback.print_exc()
         return False
 
+# --- Service Helpers (extracted from /api/verify) ---
+
+def _run_trec_search(query_text: str) -> dict:
+    """Run TREC evidence search and compute IR metrics. Returns dict or None."""
+    global trec_retriever, eval_metrics
+
+    if not TREC_AVAILABLE:
+        return None
+
+    # Initialize TREC retriever on first call
+    if trec_retriever is None:
+        trec_retriever = TRECRetriever(use_stemming=True, enable_prf=False)
+        trec_retriever.corpus = TREC_DEMO_CORPUS
+        eval_metrics = EvaluationMetrics()
+        print("[SysCRED Backend] TREC Retriever initialized with demo corpus")
+
+    if not trec_retriever or not eval_metrics:
+        return None
+
+    import time
+    start_time = time.time()
+
+    trec_result = trec_retriever.retrieve_evidence(query_text[:200], k=5, model='bm25')
+    search_time = (time.time() - start_time) * 1000
+
+    retrieved_ids = [e.doc_id for e in trec_result.evidences]
+
+    # Determine best matching topic from retrieved docs
+    topic_scores = {}
+    for doc_id in retrieved_ids:
+        topic = TREC_DEMO_CORPUS.get(doc_id, {}).get('topic', 'general')
+        topic_scores[topic] = topic_scores.get(topic, 0) + 1
+    best_topic = max(topic_scores, key=topic_scores.get) if topic_scores else 'politics'
+    relevant_ids = TREC_DEMO_QRELS.get(best_topic, set(TREC_DEMO_CORPUS.keys()))
+
+    # Compute IR metrics
+    k = len(retrieved_ids) or 1
+    precision = eval_metrics.precision_at_k(retrieved_ids, relevant_ids, k) if retrieved_ids else 0
+    recall = eval_metrics.recall_at_k(retrieved_ids, relevant_ids, k) if retrieved_ids else 0
+    ap = eval_metrics.average_precision(retrieved_ids, relevant_ids) if retrieved_ids else 0
+    mrr = eval_metrics.mrr(retrieved_ids, relevant_ids) if retrieved_ids else 0
+    relevance_dict = {doc: 1 for doc in relevant_ids}
+    ndcg = eval_metrics.ndcg_at_k(retrieved_ids, relevance_dict, k) if retrieved_ids else 0
+    tfidf_score = trec_result.evidences[0].score if trec_result.evidences else 0
+
+    # Evidence snippets for display
+    evidence_snippets = []
+    for ev in trec_result.evidences[:3]:
+        doc_info = TREC_DEMO_CORPUS.get(ev.doc_id, {})
+        evidence_snippets.append({
+            'doc_id': ev.doc_id,
+            'title': doc_info.get('title', ''),
+            'score': round(ev.score, 4),
+            'snippet': ev.text[:200] if ev.text else ''
+        })
+
+    metrics = {
+        'precision': round(precision, 4),
+        'recall': round(recall, 4),
+        'map': round(ap, 4),
+        'ndcg': round(ndcg, 4),
+        'tfidf_score': round(tfidf_score, 4),
+        'mrr': round(mrr, 4),
+        'retrieved_count': len(retrieved_ids),
+        'corpus_size': len(TREC_DEMO_CORPUS),
+        'search_time_ms': round(search_time, 2),
+        'matched_topic': best_topic,
+        'evidence_snippets': evidence_snippets
+    }
+    print(f"[SysCRED Backend] TREC: P={precision:.3f} R={recall:.3f} MAP={ap:.3f} NDCG={ndcg:.3f} MRR={mrr:.3f} Topic={best_topic}")
+    return metrics
+
+
+def _persist_result(input_data: str, result: dict, is_url: bool):
+    """Save verification result to SQLite + Supabase. Best-effort, never raises."""
+    try:
+        domain = None
+        if is_url:
+            try:
+                from urllib.parse import urlparse
+                domain = urlparse(input_data).netloc
+            except Exception:
+                pass
+
+        source_reputation = result.get('detailsScore', {}).get('factors', [{}])[0].get('value')
+
+        # Save to SQLite
+        new_analysis = AnalysisResult(
+            url=input_data[:500],
+            credibility_score=result.get('scoreCredibilite', 0.5),
+            summary=result.get('resumeAnalyse', ''),
+            source_reputation=source_reputation
+        )
+        db.session.add(new_analysis)
+        db.session.commit()
+        print(f"[SysCRED-DB] Result saved to SQLite. ID: {new_analysis.id}")
+
+        # Sync to Supabase
+        try:
+            from syscred.database import get_supabase
+            supabase = get_supabase()
+            if supabase:
+                supabase.insert('analysis_results', {
+                    'url': input_data[:500],
+                    'credibility_score': result.get('scoreCredibilite', 0.5),
+                    'summary': result.get('resumeAnalyse', ''),
+                    'source_reputation': source_reputation
+                })
+                print("[SysCRED-DB] Result synced to Supabase")
+
+                if domain and source_reputation:
+                    rep_map = {'High': 0.8, 'high': 0.8, '5 found': 0.8,
+                               'Medium': 0.5, 'medium': 0.5,
+                               'Low': 0.2, 'low': 0.2, 'Unknown': 0.2}
+                    supabase.upsert_source(domain, rep_map.get(source_reputation, 0.5))
+        except Exception as supabase_err:
+            print(f"[SysCRED-DB] Supabase sync failed: {supabase_err}")
+
+    except Exception as e:
+        print(f"[SysCRED-DB] Save failed: {e}")
+
+
 # --- API Routes ---
 
 @app.route('/')
@@ -278,136 +400,18 @@ def verify_endpoint():
         
         print(f"[SysCRED Backend] Score: {result.get('scoreCredibilite', 'N/A')}")
         
-        # [NEW] TREC Evidence Search + IR Metrics
+        # TREC Evidence Search + IR Metrics
         try:
-            global trec_retriever, eval_metrics
-            
-            # Initialize TREC if needed
-            if trec_retriever is None and TREC_AVAILABLE:
-                trec_retriever = TRECRetriever(use_stemming=True, enable_prf=False)
-                trec_retriever.corpus = TREC_DEMO_CORPUS
-                eval_metrics = EvaluationMetrics()
-                print("[SysCRED Backend] TREC Retriever initialized with demo corpus")
-            
-            if trec_retriever and eval_metrics:
-                import time
-                start_time = time.time()
-                
-                # Use the input text as query
-                query_text = input_data[:200] if not credibility_system.is_url(input_data) else result.get('informationEntree', input_data)[:200]
-                
-                trec_result = trec_retriever.retrieve_evidence(query_text, k=5, model='bm25')
-                search_time = (time.time() - start_time) * 1000
-                
-                retrieved_ids = [e.doc_id for e in trec_result.evidences]
-                
-                # Determine query topic from retrieved docs
-                topic_scores = {}
-                for doc_id in retrieved_ids:
-                    doc = TREC_DEMO_CORPUS.get(doc_id, {})
-                    topic = doc.get('topic', 'general')
-                    topic_scores[topic] = topic_scores.get(topic, 0) + 1
-                
-                # Best matching topic determines qrels
-                best_topic = max(topic_scores, key=topic_scores.get) if topic_scores else 'politics'
-                relevant_ids = TREC_DEMO_QRELS.get(best_topic, set(TREC_DEMO_CORPUS.keys()))
-                
-                # Compute IR metrics
-                k = len(retrieved_ids) if retrieved_ids else 1
-                precision = eval_metrics.precision_at_k(retrieved_ids, relevant_ids, k) if retrieved_ids else 0
-                recall = eval_metrics.recall_at_k(retrieved_ids, relevant_ids, k) if retrieved_ids else 0
-                ap = eval_metrics.average_precision(retrieved_ids, relevant_ids) if retrieved_ids else 0
-                mrr = eval_metrics.mrr(retrieved_ids, relevant_ids) if retrieved_ids else 0
-                
-                relevance_dict = {doc: 1 for doc in relevant_ids}
-                ndcg = eval_metrics.ndcg_at_k(retrieved_ids, relevance_dict, k) if retrieved_ids else 0
-                
-                # BM25 score from top result
-                tfidf_score = trec_result.evidences[0].score if trec_result.evidences else 0
-                
-                # Evidence snippets for display
-                evidence_snippets = []
-                for ev in trec_result.evidences[:3]:
-                    doc_info = TREC_DEMO_CORPUS.get(ev.doc_id, {})
-                    evidence_snippets.append({
-                        'doc_id': ev.doc_id,
-                        'title': doc_info.get('title', ''),
-                        'score': round(ev.score, 4),
-                        'snippet': ev.text[:200] if ev.text else ''
-                    })
-                
-                result['trec_metrics'] = {
-                    'precision': round(precision, 4),
-                    'recall': round(recall, 4),
-                    'map': round(ap, 4),
-                    'ndcg': round(ndcg, 4),
-                    'tfidf_score': round(tfidf_score, 4),
-                    'mrr': round(mrr, 4),
-                    'retrieved_count': len(retrieved_ids),
-                    'corpus_size': len(TREC_DEMO_CORPUS),
-                    'search_time_ms': round(search_time, 2),
-                    'matched_topic': best_topic,
-                    'evidence_snippets': evidence_snippets
-                }
-                print(f"[SysCRED Backend] TREC: P={precision:.3f} R={recall:.3f} MAP={ap:.3f} NDCG={ndcg:.3f} MRR={mrr:.3f} Topic={best_topic}")
+            query_text = input_data if not credibility_system.is_url(input_data) else result.get('informationEntree', input_data)
+            trec_metrics = _run_trec_search(query_text)
+            if trec_metrics:
+                result['trec_metrics'] = trec_metrics
         except Exception as e:
             print(f"[SysCRED Backend] TREC metrics error: {e}")
             result['trec_metrics'] = {'error': str(e)}
         
-        # [NEW] Persist to Database (SQLite + Supabase REST)
-        try:
-            # Extract domain for sources table
-            domain = None
-            if credibility_system and credibility_system.is_url(input_data):
-                try:
-                    from urllib.parse import urlparse
-                    domain = urlparse(input_data).netloc
-                except:
-                    pass
-            
-            source_reputation = result.get('detailsScore', {}).get('factors', [{}])[0].get('value')
-            
-            # Save to SQLite
-            new_analysis = AnalysisResult(
-                url=input_data[:500],
-                credibility_score=result.get('scoreCredibilite', 0.5),
-                summary=result.get('resumeAnalyse', ''),
-                source_reputation=source_reputation
-            )
-            db.session.add(new_analysis)
-            db.session.commit()
-            print(f"[SysCRED-DB] Result saved to SQLite. ID: {new_analysis.id}")
-            
-            # Also save to Supabase via REST API
-            try:
-                from syscred.database import get_supabase
-                supabase = get_supabase()
-                if supabase:
-                    supabase.insert('analysis_results', {
-                        'url': input_data[:500],
-                        'credibility_score': result.get('scoreCredibilite', 0.5),
-                        'summary': result.get('resumeAnalyse', ''),
-                        'source_reputation': source_reputation
-                    })
-                    print(f"[SysCRED-DB] Result synced to Supabase")
-                    
-                    # Sync source (domain)
-                    if domain and source_reputation:
-                        # Convert reputation to numeric score
-                        rep_score = 0.5
-                        if source_reputation in ['High', 'high', '5 found']:
-                            rep_score = 0.8
-                        elif source_reputation in ['Medium', 'medium']:
-                            rep_score = 0.5
-                        elif source_reputation in ['Low', 'low', 'Unknown']:
-                            rep_score = 0.2
-                        
-                        supabase.upsert_source(domain, rep_score)
-            except Exception as supabase_err:
-                print(f"[SysCRED-DB] Supabase sync failed: {supabase_err}")
-                
-        except Exception as e:
-            print(f"[SysCRED-DB] Save failed: {e}")
+        # Persist to Database (SQLite + Supabase REST)
+        _persist_result(input_data, result, is_url=credibility_system.is_url(input_data))
 
         return jsonify(result), 200
         
