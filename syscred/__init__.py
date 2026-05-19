@@ -9,38 +9,57 @@ Citation Key: loyerModelingHybridSystem2025
 Modules:
 - api_clients: Web scraping, WHOIS, Fact Check APIs
 - ir_engine: BM25, QLD, TF-IDF, PRF (from TREC)
-- trec_retriever: Evidence retrieval for fact-checking (NEW v2.3)
-- trec_dataset: TREC AP88-90 data loader (NEW v2.3)
-- liar_dataset: LIAR benchmark dataset loader (NEW v2.3)
+- trec_retriever: Evidence retrieval for fact-checking
+- trec_dataset: TREC AP88-90 data loader
+- liar_dataset: LIAR benchmark dataset loader
 - seo_analyzer: SEO analysis, PageRank estimation
 - eval_metrics: MAP, NDCG, P@K, Recall, MRR
 - ontology_manager: RDFLib integration
-- verification_system: Main credibility pipeline
-- graph_rag: GraphRAG for contextual memory (enhanced v2.3)
+- verification_system: Main credibility pipeline (orchestrator)
+- graph_rag: GraphRAG for contextual memory
+- core/: NLP pipeline, scoring, report generation (NEW v3.0)
+- analysis/: Rule engine, NER, E-E-A-T (NEW v3.0)
+- data/: Embedded demo corpus & qrels (NEW v3.0)
 """
 
-__version__ = "2.3.1"
+__version__ = "3.0.0"
 __author__ = "Dominique S. Loyer"
 __citation__ = "loyerModelingHybridSystem2025"
 
-# Core classes
-from syscred.verification_system import CredibilityVerificationSystem
-from syscred.api_clients import ExternalAPIClients
-from syscred.ontology_manager import OntologyManager
-from syscred.seo_analyzer import SEOAnalyzer
-from syscred.ir_engine import IREngine
-from syscred.eval_metrics import EvaluationMetrics
-from syscred.graph_rag import GraphRAG
 
-# TREC Integration (NEW - Feb 2026)
-from syscred.trec_retriever import TRECRetriever, Evidence, RetrievalResult
-from syscred.trec_dataset import TRECDataset, TRECTopic
+def __getattr__(name):
+    """Lazy imports to avoid loading heavy dependencies at package import time."""
+    _lazy_imports = {
+        'CredibilityVerificationSystem': ('syscred.verification_system', 'CredibilityVerificationSystem'),
+        'SysCRED': ('syscred.verification_system', 'CredibilityVerificationSystem'),
+        'ExternalAPIClients': ('syscred.api_clients', 'ExternalAPIClients'),
+        'OntologyManager': ('syscred.ontology_manager', 'OntologyManager'),
+        'SEOAnalyzer': ('syscred.seo_analyzer', 'SEOAnalyzer'),
+        'IREngine': ('syscred.ir_engine', 'IREngine'),
+        'EvaluationMetrics': ('syscred.eval_metrics', 'EvaluationMetrics'),
+        'GraphRAG': ('syscred.graph_rag', 'GraphRAG'),
+        'TRECRetriever': ('syscred.trec_retriever', 'TRECRetriever'),
+        'TRECDataset': ('syscred.trec_dataset', 'TRECDataset'),
+        'TRECTopic': ('syscred.trec_dataset', 'TRECTopic'),
+        'Evidence': ('syscred.trec_retriever', 'Evidence'),
+        'RetrievalResult': ('syscred.trec_retriever', 'RetrievalResult'),
+        'LIARDataset': ('syscred.liar_dataset', 'LIARDataset'),
+        'LiarStatement': ('syscred.liar_dataset', 'LiarStatement'),
+        'LiarLabel': ('syscred.liar_dataset', 'LiarLabel'),
+        # v3.0 modules
+        'NLPPipeline': ('syscred.core.nlp_pipeline', 'NLPPipeline'),
+        'CredibilityScorer': ('syscred.core.scoring', 'CredibilityScorer'),
+        'ReportGenerator': ('syscred.core.report_generator', 'ReportGenerator'),
+        'RuleEngine': ('syscred.analysis.rule_engine', 'RuleEngine'),
+    }
 
-# LIAR Benchmark (NEW - Feb 2026)
-from syscred.liar_dataset import LIARDataset, LiarStatement, LiarLabel
+    if name in _lazy_imports:
+        module_path, attr_name = _lazy_imports[name]
+        import importlib
+        module = importlib.import_module(module_path)
+        return getattr(module, attr_name)
+    raise AttributeError(f"module 'syscred' has no attribute {name!r}")
 
-# Convenience alias
-SysCRED = CredibilityVerificationSystem
 
 __all__ = [
     # Core
@@ -52,14 +71,19 @@ __all__ = [
     'IREngine',
     'EvaluationMetrics',
     'GraphRAG',
-    # TREC (NEW)
+    # TREC
     'TRECRetriever',
     'TRECDataset',
     'TRECTopic',
     'Evidence',
     'RetrievalResult',
-    # LIAR Benchmark (NEW)
+    # LIAR Benchmark
     'LIARDataset',
     'LiarStatement',
     'LiarLabel',
+    # v3.0
+    'NLPPipeline',
+    'CredibilityScorer',
+    'ReportGenerator',
+    'RuleEngine',
 ]
