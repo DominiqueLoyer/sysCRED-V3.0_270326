@@ -82,6 +82,7 @@ try:
     from syscred.trec_retriever import TRECRetriever, Evidence, RetrievalResult
     from syscred.eval_metrics import EvaluationMetrics
     from syscred.trec_corpus import get_corpus_as_dict, EMBEDDED_CORPUS
+    from syscred.data import load_demo_corpus, load_demo_qrels
     TREC_AVAILABLE = True
     print("[SysCRED Backend] TREC modules loaded")
 except ImportError as e:
@@ -122,100 +123,15 @@ seo_analyzer = None
 trec_retriever = None
 eval_metrics = None
 
-# Demo corpus for TREC (AP88-90 style documents — diverse topics)
-TREC_DEMO_CORPUS = {
-    # Climate
-    "AP880101-0001": {
-        "text": "Climate change is primarily caused by human activities, particularly the burning of fossil fuels which release greenhouse gases into the atmosphere.",
-        "title": "Climate Science Report",
-        "topic": "climate"
-    },
-    "AP880101-0002": {
-        "text": "The Earth's temperature has risen significantly over the past century due to greenhouse gas emissions from industrial activities and deforestation.",
-        "title": "Global Warming Study",
-        "topic": "climate"
-    },
-    "AP880102-0001": {
-        "text": "Scientists warn that sea levels could rise dramatically if current warming trends continue, threatening coastal cities worldwide.",
-        "title": "Sea Level Warning",
-        "topic": "climate"
-    },
-    # Politics / Fact-checking
-    "AP890215-0001": {
-        "text": "The presidential election campaign focused on economic policies, healthcare reform, and national security issues. Candidates made numerous claims that were fact-checked by independent organizations.",
-        "title": "Election Coverage",
-        "topic": "politics"
-    },
-    "AP890216-0001": {
-        "text": "Stock markets rose sharply after positive economic indicators were released by the Federal Reserve, signaling economic recovery.",
-        "title": "Financial News",
-        "topic": "economy"
-    },
-    "AP880201-0001": {
-        "text": "Renewable energy sources like solar and wind power are becoming more cost-effective alternatives to fossil fuels.",
-        "title": "Green Energy Report",
-        "topic": "climate"
-    },
-    "AP890301-0001": {
-        "text": "The technology industry continues to grow rapidly, with artificial intelligence and machine learning driving innovation across sectors.",
-        "title": "Tech Industry Update",
-        "topic": "tech"
-    },
-    # Politics & misinformation
-    "AP890401-0001": {
-        "text": "Donald Trump made several statements about the January 6 Capitol insurrection that were disputed by fact-checkers and contradicted by video evidence and court testimony.",
-        "title": "Capitol Insurrection Fact-Check",
-        "topic": "politics"
-    },
-    "AP890401-0002": {
-        "text": "Political misinformation spread rapidly on social media platforms during election season, with false claims about voter fraud being widely shared despite lack of evidence.",
-        "title": "Misinformation in Elections",
-        "topic": "politics"
-    },
-    "AP890501-0001": {
-        "text": "Fact-checking organizations worldwide have increased their efforts to combat false claims and conspiracy theories circulating on social media platforms.",
-        "title": "Global Fact-Checking Efforts",
-        "topic": "factcheck"
-    },
-    # Health
-    "AP890601-0001": {
-        "text": "COVID-19 vaccines have been proven safe and effective through extensive clinical trials involving millions of participants across multiple countries.",
-        "title": "Vaccine Safety Report",
-        "topic": "health"
-    },
-    "AP890601-0002": {
-        "text": "The World Health Organization warned about the dangers of health misinformation, particularly regarding vaccines and pandemic-related treatments.",
-        "title": "WHO Misinformation Warning",
-        "topic": "health"
-    },
-    # Media credibility
-    "AP890701-0001": {
-        "text": "Traditional media outlets maintain editorial standards including fact-checking, source verification, and editorial review before publication.",
-        "title": "Media Standards Report",
-        "topic": "media"
-    },
-    "AP890701-0002": {
-        "text": "Social media algorithms can create filter bubbles that reinforce existing beliefs and make users more susceptible to misinformation and biased content.",
-        "title": "Algorithm Bias Study",
-        "topic": "media"
-    },
-    "AP890801-0001": {
-        "text": "Independent fact-checking organizations use systematic methods to verify claims made by politicians, evaluating evidence and providing rating scales for accuracy.",
-        "title": "Fact-Check Methodology",
-        "topic": "factcheck"
-    },
-}
-
-# Topic-based relevance judgments (qrels) for demo evaluation
-TREC_DEMO_QRELS = {
-    "politics": {"AP890215-0001", "AP890401-0001", "AP890401-0002", "AP890501-0001", "AP890801-0001"},
-    "climate": {"AP880101-0001", "AP880101-0002", "AP880102-0001", "AP880201-0001"},
-    "health": {"AP890601-0001", "AP890601-0002"},
-    "factcheck": {"AP890501-0001", "AP890801-0001", "AP890401-0001"},
-    "economy": {"AP890216-0001"},
-    "tech": {"AP890301-0001"},
-    "media": {"AP890701-0001", "AP890701-0002"},
-}
+# Demo corpus & qrels — loaded from data/ module (single source of truth)
+try:
+    TREC_DEMO_CORPUS = load_demo_corpus()
+    TREC_DEMO_QRELS = load_demo_qrels()
+    print(f"[SysCRED Backend] Demo corpus loaded: {len(TREC_DEMO_CORPUS)} docs, {len(TREC_DEMO_QRELS)} topics")
+except Exception as e:
+    print(f"[SysCRED Backend] Demo corpus load failed: {e}")
+    TREC_DEMO_CORPUS = {}
+    TREC_DEMO_QRELS = {}
 
 
 def initialize_system():

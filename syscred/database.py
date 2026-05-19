@@ -13,8 +13,8 @@ from datetime import datetime
 # Initialize SQLAlchemy
 db = SQLAlchemy()
 
-# Supabase REST API configuration
-SUPABASE_URL = os.environ.get('SUPABASE_URL', 'https://zmluirvqfkmfazqitqgi.supabase.co')
+# Supabase REST API configuration — URL must come from environment
+SUPABASE_URL = os.environ.get('SUPABASE_URL', '')
 # Use service role key for insert operations (SUPABASE_SECRET_KEY in HF Secrets)
 SUPABASE_KEY = os.environ.get('SUPABASE_SECRET_KEY', os.environ.get('SUPABASE_SERVICE_ROLE_KEY', ''))
 # Fallback to anon key for read operations

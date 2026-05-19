@@ -117,29 +117,22 @@ class ExternalAPIClients:
             'Sec-Fetch-User': '?1'
         })
         
-        # Reputation database (can be extended or loaded from file)
-        self.known_reputations = {
-            # High credibility sources
-            'lemonde.fr': 'High',
-            'nytimes.com': 'High',
-            'reuters.com': 'High',
-            'bbc.com': 'High',
-            'theguardian.com': 'High',
-            'apnews.com': 'High',
-            'nature.com': 'High',
-            'sciencedirect.com': 'High',
-            'scholar.google.com': 'High',
-            'factcheck.org': 'High',
-            'snopes.com': 'High',
-            'politifact.com': 'High',
-            # Medium credibility
-            'wikipedia.org': 'Medium',
-            'medium.com': 'Medium',
-            'huffpost.com': 'Medium',
-            # Low credibility (known misinformation spreaders)
-            'infowars.com': 'Low',
-            'naturalnews.com': 'Low',
-        }
+        # Reputation database — single source of truth from Config
+        try:
+            from syscred.config import Config
+            self.known_reputations = Config.SOURCE_REPUTATIONS
+        except ImportError:
+            try:
+                from config import Config
+                self.known_reputations = Config.SOURCE_REPUTATIONS
+            except ImportError:
+                # Minimal fallback if config is unreachable
+                self.known_reputations = {
+                    'reuters.com': 'High', 'bbc.com': 'High',
+                    'nytimes.com': 'High', 'snopes.com': 'High',
+                    'infowars.com': 'Low', 'naturalnews.com': 'Low',
+                    'wikipedia.org': 'Medium',
+                }
     
     def fetch_web_content(self, url: str, timeout: int = 10) -> WebContent:
         """
