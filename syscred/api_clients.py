@@ -122,10 +122,6 @@ class ExternalAPIClients:
             from syscred.config import Config
             self.known_reputations = Config.SOURCE_REPUTATIONS
         except ImportError:
-            try:
-                from config import Config
-                self.known_reputations = Config.SOURCE_REPUTATIONS
-            except ImportError:
                 # Minimal fallback if config is unreachable
                 self.known_reputations = {
                     'reuters.com': 'High', 'bbc.com': 'High',

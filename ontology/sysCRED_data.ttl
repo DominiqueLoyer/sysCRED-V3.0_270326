@@ -689,6 +689,42 @@ cred1:Report_20260509_171321_3 a cred1:RapportEvaluation ;
     cred1:isReportOf cred1:Request_20260509_171321_3 ;
     cred1:reportSummary "L'analyse suggère une crédibilité MOYENNE. Réputation source : N/A (User Input)."^^xsd:string .
 
+cred1:Report_20260519_185432_1 a cred1:RapportEvaluation ;
+    cred1:assignsCredibilityLevel cred1:Niveau_Moyen ;
+    cred1:completionTimestamp "2026-05-19T18:54:32.774882"^^xsd:dateTime ;
+    cred1:credibilityScoreValue "0.53"^^xsd:float ;
+    cred1:includesNLPResult cred1:NLPResult_20260519_185432_1 ;
+    cred1:includesSourceAnalysis cred1:SourceAnalysis_20260519_185432_1 ;
+    cred1:isReportOf cred1:Request_20260519_185432_1 ;
+    cred1:reportSummary "L'analyse suggère une crédibilité MOYENNE. Réputation source : N/A (User Input)."^^xsd:string .
+
+cred1:Report_20260519_190132_2 a cred1:RapportEvaluation ;
+    cred1:assignsCredibilityLevel cred1:Niveau_Haut ;
+    cred1:completionTimestamp "2026-05-19T19:01:32.067720"^^xsd:dateTime ;
+    cred1:credibilityScoreValue "0.75"^^xsd:float ;
+    cred1:includesNLPResult cred1:NLPResult_20260519_190132_2 ;
+    cred1:includesSourceAnalysis cred1:SourceAnalysis_20260519_190132_2 ;
+    cred1:isReportOf cred1:Request_20260519_190132_2 ;
+    cred1:reportSummary "⚠️ ATTENTION: Impossible de lire la page (HTTPSConnectionPool(host='www.bbc.com', port=443): Max retries exceeded with url: /news (Caused by NewConnectionError(\"HTTPSConnection(host='www.bbc.com', port=443): Failed to establish a new connection: [Errno 61] Connection refused\"))). L'analyse suggère une crédibilité MOYENNE à ÉLEVÉE. Réputation source : High."^^xsd:string .
+
+cred1:Report_20260519_190231_3 a cred1:RapportEvaluation ;
+    cred1:assignsCredibilityLevel cred1:Niveau_Haut ;
+    cred1:completionTimestamp "2026-05-19T19:02:31.415354"^^xsd:dateTime ;
+    cred1:credibilityScoreValue "0.76"^^xsd:float ;
+    cred1:includesNLPResult cred1:NLPResult_20260519_190231_3 ;
+    cred1:includesSourceAnalysis cred1:SourceAnalysis_20260519_190231_3 ;
+    cred1:isReportOf cred1:Request_20260519_190231_3 ;
+    cred1:reportSummary "L'analyse suggère une crédibilité ÉLEVÉE. Réputation source : High."^^xsd:string .
+
+cred1:Report_20260519_190333_4 a cred1:RapportEvaluation ;
+    cred1:assignsCredibilityLevel cred1:Niveau_Moyen ;
+    cred1:completionTimestamp "2026-05-19T19:03:33.260464"^^xsd:dateTime ;
+    cred1:credibilityScoreValue "0.49"^^xsd:float ;
+    cred1:includesNLPResult cred1:NLPResult_20260519_190333_4 ;
+    cred1:includesSourceAnalysis cred1:SourceAnalysis_20260519_190333_4 ;
+    cred1:isReportOf cred1:Request_20260519_190333_4 ;
+    cred1:reportSummary "L'analyse suggère une crédibilité MOYENNE. Réputation source : N/A (User Input)."^^xsd:string .
+
 cred1:Evidence_20260129_173754_1_0 a cred1:Evidence,
         cred1:RefutingEvidence ;
     cred1:evidenceSnippet "\"If you take a look at those five or six tweets [on Jan. 6], you will see very beautiful, very heartwarming statements.\""^^xsd:string .
@@ -1991,6 +2027,24 @@ cred1:Info_20260509_171321_3 a cred1:InformationMoyenneCredibilite,
         cred1:InformationSoumise ;
     cred1:informationContent "The United Nations General Assembly met in New York on January 15, 2024 to discuss climate policy. Representatives from 193 member states attended the session. Secretary-General António Guterres delivered the opening remarks."^^xsd:string .
 
+cred1:Info_20260519_185432_1 a cred1:InformationMoyenneCredibilite,
+        cred1:InformationSoumise ;
+    cred1:informationContent "According to a peer-reviewed study published in Nature, researchers at MIT have confirmed that climate change is primarily driven by human activities, based on 40 years of NASA satellite data."^^xsd:string .
+
+cred1:Info_20260519_190132_2 a cred1:InformationHauteCredibilite,
+        cred1:InformationSoumise ;
+    cred1:informationContent "https://www.bbc.com/news"^^xsd:string ;
+    cred1:informationURL "https://www.bbc.com/news"^^xsd:anyURI .
+
+cred1:Info_20260519_190231_3 a cred1:InformationHauteCredibilite,
+        cred1:InformationSoumise ;
+    cred1:informationContent "https://www.bbc.com/news"^^xsd:string ;
+    cred1:informationURL "https://www.bbc.com/news"^^xsd:anyURI .
+
+cred1:Info_20260519_190333_4 a cred1:InformationMoyenneCredibilite,
+        cred1:InformationSoumise ;
+    cred1:informationContent "The United Nations General Assembly met in New York on January 15, 2024. Secretary-General António Guterres delivered the opening remarks to 193 member states."^^xsd:string .
+
 cred1:NLPResult_20260128_084225_1 a cred1:ResultatNLP ;
     cred1:coherenceScore "1.0"^^xsd:float .
 
@@ -2594,6 +2648,18 @@ cred1:NLPResult_20260509_171321_2 a cred1:ResultatNLP ;
     cred1:coherenceScore "0.8"^^xsd:float .
 
 cred1:NLPResult_20260509_171321_3 a cred1:ResultatNLP ;
+    cred1:coherenceScore "0.8"^^xsd:float .
+
+cred1:NLPResult_20260519_185432_1 a cred1:ResultatNLP ;
+    cred1:coherenceScore "0.7"^^xsd:float .
+
+cred1:NLPResult_20260519_190132_2 a cred1:ResultatNLP ;
+    cred1:sentimentScore "0.5"^^xsd:float .
+
+cred1:NLPResult_20260519_190231_3 a cred1:ResultatNLP ;
+    cred1:coherenceScore "0.6000000000000001"^^xsd:float .
+
+cred1:NLPResult_20260519_190333_4 a cred1:ResultatNLP ;
     cred1:coherenceScore "0.8"^^xsd:float .
 
 cred1:Report_20260203_110508_1 a cred1:RapportEvaluation ;
@@ -4036,6 +4102,26 @@ cred1:Request_20260509_171321_3 a cred1:RequeteEvaluation ;
     cred1:requestStatus "Completed"^^xsd:string ;
     cred1:submissionTimestamp "2026-05-09T17:13:21.980782"^^xsd:dateTime .
 
+cred1:Request_20260519_185432_1 a cred1:RequeteEvaluation ;
+    cred1:concernsInformation cred1:Info_20260519_185432_1 ;
+    cred1:requestStatus "Completed"^^xsd:string ;
+    cred1:submissionTimestamp "2026-05-19T18:54:32.774882"^^xsd:dateTime .
+
+cred1:Request_20260519_190132_2 a cred1:RequeteEvaluation ;
+    cred1:concernsInformation cred1:Info_20260519_190132_2 ;
+    cred1:requestStatus "Completed"^^xsd:string ;
+    cred1:submissionTimestamp "2026-05-19T19:01:32.067720"^^xsd:dateTime .
+
+cred1:Request_20260519_190231_3 a cred1:RequeteEvaluation ;
+    cred1:concernsInformation cred1:Info_20260519_190231_3 ;
+    cred1:requestStatus "Completed"^^xsd:string ;
+    cred1:submissionTimestamp "2026-05-19T19:02:31.415354"^^xsd:dateTime .
+
+cred1:Request_20260519_190333_4 a cred1:RequeteEvaluation ;
+    cred1:concernsInformation cred1:Info_20260519_190333_4 ;
+    cred1:requestStatus "Completed"^^xsd:string ;
+    cred1:submissionTimestamp "2026-05-19T19:03:33.260464"^^xsd:dateTime .
+
 cred1:SourceAnalysis_20260128_084225_1 a cred1:InfoSourceAnalyse ;
     cred1:sourceAnalyzedReputation "Unknown"^^xsd:string .
 
@@ -4631,6 +4717,18 @@ cred1:SourceAnalysis_20260509_171321_2 a cred1:InfoSourceAnalyse ;
     cred1:sourceAnalyzedReputation "N/A (User Input)"^^xsd:string .
 
 cred1:SourceAnalysis_20260509_171321_3 a cred1:InfoSourceAnalyse ;
+    cred1:sourceAnalyzedReputation "N/A (User Input)"^^xsd:string .
+
+cred1:SourceAnalysis_20260519_185432_1 a cred1:InfoSourceAnalyse ;
+    cred1:sourceAnalyzedReputation "N/A (User Input)"^^xsd:string .
+
+cred1:SourceAnalysis_20260519_190132_2 a cred1:InfoSourceAnalyse ;
+    cred1:sourceAnalyzedReputation "High"^^xsd:string .
+
+cred1:SourceAnalysis_20260519_190231_3 a cred1:InfoSourceAnalyse ;
+    cred1:sourceAnalyzedReputation "High"^^xsd:string .
+
+cred1:SourceAnalysis_20260519_190333_4 a cred1:InfoSourceAnalyse ;
     cred1:sourceAnalyzedReputation "N/A (User Input)"^^xsd:string .
 
 cred1:Report_20260130_142430_1 a cred1:RapportEvaluation ;

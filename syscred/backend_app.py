@@ -49,8 +49,8 @@ DB_AVAILABLE = False
 # Core modules (required)
 try:
     from syscred.verification_system import CredibilityVerificationSystem
-    from syscred.seo_analyzer import SEOAnalyzer
-    from syscred.ontology_manager import OntologyManager
+    from syscred.analysis.seo_analyzer import SEOAnalyzer
+    from syscred.knowledge.ontology_manager import OntologyManager
     from syscred.config import config, Config
     SYSCRED_AVAILABLE = True
     print("[SysCRED Backend] Core modules imported successfully")
@@ -79,9 +79,9 @@ except ImportError as e:
 
 # TREC modules (optional)
 try:
-    from syscred.trec_retriever import TRECRetriever, Evidence, RetrievalResult
-    from syscred.eval_metrics import EvaluationMetrics
-    from syscred.trec_corpus import get_corpus_as_dict, EMBEDDED_CORPUS
+    from syscred.retrieval.trec_retriever import TRECRetriever, Evidence, RetrievalResult
+    from syscred.retrieval.eval_metrics import EvaluationMetrics
+    from syscred.retrieval.trec_corpus import get_corpus_as_dict, EMBEDDED_CORPUS
     from syscred.data import load_demo_corpus, load_demo_qrels
     TREC_AVAILABLE = True
     print("[SysCRED Backend] TREC modules loaded")
@@ -91,7 +91,7 @@ except ImportError as e:
 # Gemini IR Service (optional - for IR metrics analysis)
 GEMINI_IR_AVAILABLE = False
 try:
-    from syscred.gemini_ir_service import get_ir_service, GeminiIRService
+    from syscred.retrieval.gemini_ir_service import get_ir_service, GeminiIRService
     GEMINI_IR_AVAILABLE = True
     print("[SysCRED Backend] Gemini IR Service loaded")
 except ImportError as e:

@@ -12,7 +12,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="syscred",
-    version="2.0.0",
+    version="3.0.0",
     author="Dominique S. Loyer",
     author_email="loyer.dominique_sebastien@courrier.uqam.ca",
     description="Neuro-Symbolic Credibility Verification System",
@@ -25,11 +25,10 @@ setup(
         "requests>=2.28.0",
         "beautifulsoup4>=4.11.0",
         "rdflib>=6.0.0",
-        "nltk>=3.7",
     ],
     extras_require={
         "ml": [
-            "torch>=2.0.0",
+            "torch>=2.4.0",
             "transformers>=4.30.0",
             "numpy>=1.23.0,<2.0",
         ],
@@ -42,7 +41,7 @@ setup(
             "flask-cors>=3.0.0",
         ],
         "full": [
-            "torch>=2.0.0",
+            "torch>=2.4.0",
             "transformers>=4.30.0",
             "numpy>=1.23.0,<2.0",
             "pyserini>=0.21.0",

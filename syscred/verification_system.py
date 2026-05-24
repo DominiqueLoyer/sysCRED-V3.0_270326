@@ -20,46 +20,27 @@ from typing import Optional, Dict, Any, List
 from urllib.parse import urlparse
 
 # Local imports
-try:
-    from syscred.api_clients import ExternalAPIClients, WebContent, ExternalData
-    from syscred.ontology_manager import OntologyManager
-    from syscred.seo_analyzer import SEOAnalyzer
-    from syscred.graph_rag import GraphRAG
-    from syscred.trec_retriever import TRECRetriever, Evidence, RetrievalResult
-    from syscred.trec_corpus import get_corpus_as_dict, get_qrels, BUILTIN_QRELS
-    from syscred.eval_metrics import EvaluationMetrics
-    from syscred import config
-    from syscred.core.nlp_pipeline import NLPPipeline
-    from syscred.core.scoring import CredibilityScorer
-    from syscred.core.report_generator import ReportGenerator
-    from syscred.analysis.rule_engine import RuleEngine
-except ImportError:
-    from api_clients import ExternalAPIClients, WebContent, ExternalData
-    from ontology_manager import OntologyManager
-    from seo_analyzer import SEOAnalyzer
-    from graph_rag import GraphRAG
-    from trec_retriever import TRECRetriever, Evidence, RetrievalResult
-    from trec_corpus import get_corpus_as_dict, get_qrels, BUILTIN_QRELS
-    from eval_metrics import EvaluationMetrics
-    import config
-    from core.nlp_pipeline import NLPPipeline
-    from core.scoring import CredibilityScorer
-    from core.report_generator import ReportGenerator
-    from analysis.rule_engine import RuleEngine
+from syscred.api_clients import ExternalAPIClients, WebContent, ExternalData
+from syscred.knowledge.ontology_manager import OntologyManager
+from syscred.analysis.seo_analyzer import SEOAnalyzer
+from syscred.knowledge.graph_rag import GraphRAG
+from syscred.retrieval.trec_retriever import TRECRetriever, Evidence, RetrievalResult
+from syscred.retrieval.trec_corpus import get_corpus_as_dict, get_qrels, BUILTIN_QRELS
+from syscred.retrieval.eval_metrics import EvaluationMetrics
+from syscred import config
+from syscred.core.nlp_pipeline import NLPPipeline
+from syscred.core.scoring import CredibilityScorer
+from syscred.core.report_generator import ReportGenerator
+from syscred.analysis.rule_engine import RuleEngine
 
 # Optional NER + E-E-A-T
 HAS_NER_EEAT = False
 try:
-    from syscred.ner_analyzer import NERAnalyzer
-    from syscred.eeat_calculator import EEATCalculator, EEATScore
+    from syscred.analysis.ner_analyzer import NERAnalyzer
+    from syscred.analysis.eeat_calculator import EEATCalculator, EEATScore
     HAS_NER_EEAT = True
 except ImportError:
-    try:
-        from ner_analyzer import NERAnalyzer
-        from eeat_calculator import EEATCalculator, EEATScore
-        HAS_NER_EEAT = True
-    except ImportError:
-        pass
+    pass
 
 
 class CredibilityVerificationSystem:
