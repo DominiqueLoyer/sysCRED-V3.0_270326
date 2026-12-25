@@ -80,3 +80,6 @@ ontology/*.ttl
 
 # Static assets (déjà dans le repo mais on évite les modifications accidentelles)
 syscred/static/
+# Ontologie sysCRED : fichiers sources, pas régénérables
+!ontology/sysCRED_onto26avrtil.ttl
+!ontology/sysCRED_data.ttl
