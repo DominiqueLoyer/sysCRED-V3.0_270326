@@ -170,7 +170,10 @@ def init_db(app):
     db_url = os.environ.get('SYSCRED_DATABASE_URL')
     
     if db_url:
-        print(f"[SysCRED-DB] Using PostgreSQL database: {db_url}")
+        # Ne jamais afficher l'URL complete : elle contient le mot de passe.
+        from urllib.parse import urlparse
+        _u = urlparse(db_url)
+        print(f"[SysCRED-DB] Using PostgreSQL database: {_u.hostname}{_u.path}")
     else:
         # Fallback to SQLite - Supabase operations use REST API separately
         import tempfile
