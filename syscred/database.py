@@ -95,7 +95,8 @@ class SupabaseClient:
                     f"{self.url}/rest/v1/sources?domain=eq.{domain}",
                     json={
                         'reputation_score': reputation_score,
-                        'analysis_count': new_count
+                        'analysis_count': new_count,
+                        'updated_at': datetime.utcnow().isoformat()
                     },
                     headers=self.headers
                 )
@@ -109,7 +110,8 @@ class SupabaseClient:
                     json={
                         'domain': domain,
                         'reputation_score': reputation_score,
-                        'analysis_count': analysis_count
+                        'analysis_count': analysis_count,
+                        'updated_at': datetime.utcnow().isoformat()
                     },
                     headers=self.headers
                 )
