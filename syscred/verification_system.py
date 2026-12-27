@@ -1037,8 +1037,10 @@ class CredibilityVerificationSystem:
                 try:
                     from syscred.database import get_supabase
                     _sb = get_supabase()
+                    _triples = getattr(self.ontology_manager, 'last_generated_triples', [])
+                    print(f"[SysCRED] rdf_triples: {len(_triples)} triplets generes, client Supabase: {'ok' if _sb else 'None'}")
                     if _sb:
-                        _sb.insert_triples(getattr(self.ontology_manager, 'last_generated_triples', []))
+                        _sb.insert_triples(_triples)
                 except Exception as _e:
                     print(f"[SysCRED] rdf_triples sync failed: {_e}")
             except Exception as e:
