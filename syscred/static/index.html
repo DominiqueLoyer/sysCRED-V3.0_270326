@@ -748,14 +748,14 @@
                 </button>
             </div>
             
-            <!-- Backend Toggle -->
+            <!-- Backend selector: Local / HF Space / Render -->
             <div class="backend-toggle">
-                <label id="labelLocal" class="active">🖥️ Local</label>
-                <div class="toggle-switch">
-                    <input type="checkbox" id="backendToggle" onchange="toggleBackend()">
-                    <span class="toggle-slider"></span>
-                </div>
-                <label id="labelRemote">☁️ HF Space</label>
+                <label for="backendSelect">Backend :</label>
+                <select id="backendSelect" onchange="toggleBackend()">
+                    <option value="local">🖥️ Local</option>
+                    <option value="hf">☁️ HF Space</option>
+                    <option value="render">🚀 Render</option>
+                </select>
             </div>
             <div class="backend-status local" id="backendStatus">Backend: localhost:5001 (léger, sans ML)</div>
         </div>
@@ -928,55 +928,41 @@
     <script>
         // Backend URLs
         // Empty string means relative path (same domain), which works for HF Space
-        const REMOTE_API_URL = ''; 
+        const HF_API_URL = 'https://domloyer-syscred.hf.space';
+        const RENDER_API_URL = 'https://syscred-deploy-v2.onrender.com';
         const LOCAL_API_URL = 'http://localhost:5001';
+        const BACKENDS = {
+            local: { url: LOCAL_API_URL, label: 'Backend: localhost:5001 (léger, sans ML)', cls: 'local' },
+            hf: { url: HF_API_URL, label: 'Backend: HF Space (ML complet)', cls: 'remote' },
+            render: { url: RENDER_API_URL, label: 'Backend: Render (ML complet)', cls: 'remote' }
+        };
         
         // Detect if we are already on localhost
         const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-        let API_URL = isLocalhost ? LOCAL_API_URL : REMOTE_API_URL;
+        let API_URL = isLocalhost ? LOCAL_API_URL : HF_API_URL;
         
-        // Set initial toggle state based on environment
+        // Set initial backend based on environment
         document.addEventListener('DOMContentLoaded', () => {
-            const toggle = document.getElementById('backendToggle');
-            const status = document.getElementById('backendStatus');
-            const labelLocal = document.getElementById('labelLocal');
-            const labelRemote = document.getElementById('labelRemote');
-            
+            const select = document.getElementById('backendSelect');
+            const host = window.location.hostname;
             if (isLocalhost) {
-                toggle.checked = false;
-                status.textContent = 'Backend: localhost:5001 (léger, sans ML)';
-                status.className = 'backend-status local';
-                labelLocal.classList.add('active');
-                labelRemote.classList.remove('active');
+                select.value = 'local';
+            } else if (host.includes('onrender.com')) {
+                select.value = 'render';
             } else {
-                toggle.checked = true;
-                status.textContent = 'Backend: HF Space (ML complet)';
-                status.className = 'backend-status remote';
-                labelLocal.classList.remove('active');
-                labelRemote.classList.add('active');
+                select.value = 'hf';
             }
+            toggleBackend();
         });
-        
+
         function toggleBackend() {
-            const toggle = document.getElementById('backendToggle');
+            const select = document.getElementById('backendSelect');
             const status = document.getElementById('backendStatus');
-            const labelLocal = document.getElementById('labelLocal');
-            const labelRemote = document.getElementById('labelRemote');
-            
-            if (toggle.checked) {
-                API_URL = REMOTE_API_URL;
-                status.textContent = 'Backend: HF Space (ML complet)';
-                status.className = 'backend-status remote';
-                labelLocal.classList.remove('active');
-                labelRemote.classList.add('active');
-            } else {
-                API_URL = LOCAL_API_URL;
-                status.textContent = 'Backend: localhost:5001 (léger, sans ML)';
-                status.className = 'backend-status local';
-                labelLocal.classList.add('active');
-                labelRemote.classList.remove('active');
-            }
-            console.log('[SysCRED] Backend switched to:', API_URL || 'Relative Path (HF Space)');
+            const backend = BACKENDS[select.value];
+            API_URL = backend.url;
+            status.textContent = backend.label;
+            status.className = 'backend-status ' + backend.cls;
+            console.log('[SysCRED] Backend switched to:', select.value, API_URL);
         }
 
         async function analyzeUrl() {
