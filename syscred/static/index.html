@@ -729,6 +729,15 @@
             font-size: 0.75rem;
             color: #6b6b8a;
         }
+    
+        /* responsive-mobile-27dec : petits ecrans, bouton sous le champ */
+        @media (max-width: 600px) {
+            .container, .search-box { padding: 16px; margin: 8px; }
+            .input-group { flex-direction: column; gap: 10px; }
+            .input-group input, #urlInput { width: 100%; box-sizing: border-box; }
+            #analyzeBtn { width: 100%; box-sizing: border-box; }
+            h1 { font-size: 2rem; }
+        }
     </style>
 </head>
 
