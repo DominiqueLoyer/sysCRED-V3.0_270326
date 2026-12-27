@@ -1034,6 +1034,13 @@ class CredibilityVerificationSystem:
                 report_uri = self.ontology_manager.add_evaluation_triplets(report)
                 report['ontology_uri'] = report_uri
                 self.ontology_manager.save_data()
+                try:
+                    from syscred.database import get_supabase
+                    _sb = get_supabase()
+                    if _sb:
+                        _sb.insert_triples(getattr(self.ontology_manager, 'last_generated_triples', []))
+                except Exception as _e:
+                    print(f"[SysCRED] rdf_triples sync failed: {_e}")
             except Exception as e:
                 print(f"[SysCRED] Ontology save failed: {e}")
         

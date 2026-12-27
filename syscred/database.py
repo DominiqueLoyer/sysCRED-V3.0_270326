@@ -79,6 +79,27 @@ class SupabaseClient:
             print(f"[Supabase REST] Count error: {e}")
             return 0
     
+    def insert_triples(self, triples):
+        """Insert generated RDF triples into rdf_triples, duplicates ignored."""
+        if not triples:
+            return True
+        try:
+            headers = dict(self.headers)
+            headers['Prefer'] = 'resolution=ignore-duplicates,return=minimal'
+            response = requests.post(
+                f"{self.url}/rest/v1/rdf_triples?on_conflict=subject,predicate,object,graph_name",
+                json=triples,
+                headers=headers,
+            )
+            if response.status_code in [200, 201, 204]:
+                print(f"[Supabase] {len(triples)} triplets envoyes vers rdf_triples")
+                return True
+            print(f"[Supabase REST] insert_triples failed: {response.status_code} - {response.text[:200]}")
+            return False
+        except Exception as e:
+            print(f"[Supabase REST] insert_triples error: {e}")
+            return False
+
     def upsert_source(self, domain, reputation_score, analysis_count=1):
         """Insert or update a source (domain) in sources table."""
         try:

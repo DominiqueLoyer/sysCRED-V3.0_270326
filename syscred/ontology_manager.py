@@ -122,6 +122,7 @@ class OntologyManager:
         Returns:
             The URI of the created RapportEvaluation individual
         """
+        _before = set(self.data_graph)
         timestamp = datetime.now()
         timestamp_str = timestamp.strftime("%Y%m%d_%H%M%S")
         self._evaluation_counter += 1
@@ -237,6 +238,16 @@ class OntologyManager:
             except Exception as e:
                 print(f"[Ontology] Error linking similar URI {sim_uri_str}: {e}")
                 
+        self.last_generated_triples = [
+            {
+                'subject': str(s),
+                'predicate': str(p),
+                'object': str(o),
+                'object_type': 'literal' if hasattr(o, 'datatype') or not str(o).startswith('http') else 'uri',
+                'graph_name': 'data',
+            }
+            for (s, p, o) in (set(self.data_graph) - _before)
+        ]
         print(f"[OntologyManager] Added evaluation triplets. Report: {report_uri}")
         return str(report_uri)
     
